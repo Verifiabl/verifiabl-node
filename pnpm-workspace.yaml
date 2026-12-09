@@ -1,5 +1,6 @@
 packages:
-  - "."
+  - "packages/*"
+  - "internal/*"
   - "docs"
 
 allowBuilds:
@@ -8,8 +9,15 @@ allowBuilds:
 overrides:
   esbuild: 0.28.1
   js-yaml: 4.3.1
-  # GHSA-g3hv-75wg-m249; remove when TypeDoc requires minimatch >=11.0.1.
-  typedoc>minimatch: 11.0.1
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 and GHSA-cf2h-pxjq-68xw; remove when
+  # TypeDoc requires minimatch >=11.0.8.
+  typedoc>minimatch: 11.0.10
 
 patchedDependencies:
   typedoc@0.28.20: patches/typedoc@0.28.20.patch
+
+auditConfig:
+  ignoreGhsas:
+    # picomatch ReDoS with no patched release; only dev tooling reaches it, on our own globs.
+    # Remove when picomatch ships a fix or the advisory is withdrawn; review by 2026-12-18.
+    - GHSA-fc5q-39xc-vjpf

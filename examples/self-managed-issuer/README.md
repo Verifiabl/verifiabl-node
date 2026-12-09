@@ -1,21 +1,26 @@
 # Self-managed issuer example (Node.js)
 
-This executable example prepares one fictional AU2 payslip and one fictional NZ2 payslip, exercises single (AU2) and mixed-schema batch registration in sandbox live mode, and generates matching self-managed SVG barcodes and PDF XMP payloads. Each record uses its jurisdiction's prepared-v2 helper to validate non-PII fields, format and encrypt PII locally, and keep its reference, registration request, and barcode parts together. The NZ example uses `paye`, not the AU `paygw` field.
+This executable example prepares one fictional AU2 payslip and one fictional NZ2 payslip, exercises single (AU2) and mixed-schema batch registration in sandbox live mode, and generates matching self-managed SVG barcodes and PDF XMP payloads. Each record uses its jurisdiction's prepared-v2 helper to validate non-PII fields, format and encrypt PII locally, and keep its reference, registration request, and barcode parts together. The NZ example uses `paye`, not the AU `paygw` field. Both payslips include every field that appears on the payslip, including earnings lines and, for AU, superannuation.
 
 ## Setup
 
-Requires Node.js 20 or later. Until a package containing the AU2/NZ2 APIs is published, build and pack the SDK from `ecosystems/node` before installing the example against that package:
+Requires Node.js 20 or later. Install the published SDK:
+
+```sh
+cd examples/self-managed-issuer
+pnpm install --ignore-workspace
+pnpm add --ignore-workspace @verifiabl/issuer
+```
+
+To try an unpublished checkout instead, build and pack the SDK from the repository root and install that package:
 
 ```sh
 pnpm build
-mkdir -p package
-pnpm pack --pack-destination package
+node script/pack.mjs package
 cd examples/self-managed-issuer
 pnpm install --ignore-workspace
 pnpm add --ignore-workspace ../../package/verifiabl-issuer-*.tgz
 ```
-
-After the updated SDK is published, replace the local tarball installation with `pnpm add --ignore-workspace @verifiabl/issuer`.
 
 ## Run offline
 

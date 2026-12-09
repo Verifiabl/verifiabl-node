@@ -1586,6 +1586,22 @@
 					"flags": {
 						"isReadonly": true
 					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The response's "
+							},
+							{
+								"kind": "code",
+								"text": "`X-Request-Id`"
+							},
+							{
+								"kind": "text",
+								"text": ", from the last attempt when the call was\nretried. Quote it to Verifiabl support."
+							}
+						]
+					},
 					"type": {
 						"type": "union",
 						"types": [
@@ -2012,7 +2028,7 @@
 					},
 					{
 						"kind": "text",
-						"text": " is\nthe HTTP status returned by the token endpoint, or undefined when the\nrequest itself failed or the response was unparseable."
+						"text": " is\nthe HTTP status returned by the token endpoint, including a 2xx whose body\nwas not a usable token. It is undefined when no response arrived or its body\ncould not be read."
 					}
 				]
 			},
@@ -4572,6 +4588,22 @@
 					"flags": {
 						"isReadonly": true,
 						"isInherited": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The response's "
+							},
+							{
+								"kind": "code",
+								"text": "`X-Request-Id`"
+							},
+							{
+								"kind": "text",
+								"text": ", from the last attempt when the call was\nretried. Quote it to Verifiabl support."
+							}
+						]
 					},
 					"type": {
 						"type": "union",
@@ -13550,7 +13582,39 @@
 							},
 							{
 								"kind": "text",
-								"text": " because its\nserver-generated reference cannot deduplicate an ambiguous replay."
+								"text": " because its\nserver-generated reference cannot deduplicate an ambiguous replay. Every\ncall retries "
+							},
+							{
+								"kind": "code",
+								"text": "`408`"
+							},
+							{
+								"kind": "text",
+								"text": ", "
+							},
+							{
+								"kind": "code",
+								"text": "`429`"
+							},
+							{
+								"kind": "text",
+								"text": ", "
+							},
+							{
+								"kind": "code",
+								"text": "`5xx`"
+							},
+							{
+								"kind": "text",
+								"text": " and network faults on the OAuth token\nrequest within the same limit. A retry whose wait would outlast the\ndeadline is skipped, and the call rejects with the last response's error,\nnetwork error or "
+							},
+							{
+								"kind": "code",
+								"text": "`VerifiablAuthError`"
+							},
+							{
+								"kind": "text",
+								"text": "."
 							}
 						]
 					},
@@ -13736,7 +13800,7 @@
 						"summary": [
 							{
 								"kind": "text",
-								"text": "Request timeout in milliseconds (default: 30000)."
+								"text": "Deadline for each call, including token requests and retries, in whole\nmilliseconds (default: 30000)."
 							}
 						]
 					},
@@ -13979,7 +14043,7 @@
 						"summary": [
 							{
 								"kind": "text",
-								"text": "Request timeout in milliseconds. Defaults to the client's timeoutMs."
+								"text": "Deadline for this call, including token requests and retries, in whole\nmilliseconds. Defaults to the client's timeoutMs."
 							}
 						]
 					},
@@ -14059,6 +14123,22 @@
 					"variant": "declaration",
 					"kind": 1024,
 					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The response's "
+							},
+							{
+								"kind": "code",
+								"text": "`X-Request-Id`"
+							},
+							{
+								"kind": "text",
+								"text": ". Quote it to Verifiabl support."
+							}
+						]
+					},
 					"type": {
 						"type": "union",
 						"types": [
@@ -16476,7 +16556,15 @@
 					},
 					{
 						"kind": "text",
-						"text": ") into the payslip PDF's XMP\nmetadata in addition to the QR code, so a verifier can read the payload even\nwhen the QR itself cannot be scanned. The metadata copy must use the same\nformat as the QR code. Never write plaintext PII to metadata, which is not\nencrypted.\n\nStore the single payload string under the XMP property below. Write it with\nany PDF toolchain that can set a custom XMP property; the SDK only provides\nthe keys. A verifier reads the value from either source and POSTs it to\n"
+						"text": ") into the payslip PDF's XMP\nmetadata in addition to the QR code, so a verifier can read the payload even\nwhen the QR itself cannot be scanned. The QR code holds the scan URL\n("
+					},
+					{
+						"kind": "code",
+						"text": "`buildScanUrl`"
+					},
+					{
+						"kind": "text",
+						"text": ") and the metadata holds the bare payload; both carry the same\nreference and ciphertext. Never write plaintext PII to metadata, which is not\nencrypted.\n\nStore the single payload string under the XMP property below. Write it with\nany PDF toolchain that can set a custom XMP property; the SDK only provides\nthe keys. A verifier reads the value from either source and POSTs it to\n"
 					},
 					{
 						"kind": "code",
@@ -17635,7 +17723,7 @@
 							},
 							{
 								"kind": "text",
-								"text": ", lets the\nverifier detect any tampering with the ciphertext at scan time.\n\nEvery call draws a fresh random iv. Do not store the returned\n"
+								"text": ", lets the\nverifier detect a change to the ciphertext at scan time.\n\nEvery call draws a fresh random iv. Do not store the returned\n"
 							},
 							{
 								"kind": "code",
@@ -22254,7 +22342,7 @@
 	},
 	"files": {
 		"entries": {
-			"1": "../src/index.ts"
+			"1": "../packages/issuer/src/index.ts"
 		},
 		"reflections": {
 			"1": 0

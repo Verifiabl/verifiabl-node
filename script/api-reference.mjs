@@ -3,11 +3,51 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const output = join(root, "generated", "api", "node.json");
+
+// One catalogue for each package. Each lists exports that must appear and
+// internal names that must not.
+const catalogues = [
+  {
+    package: "issuer",
+    output: join(root, "generated", "api", "node.json"),
+    required: ["VerifiablClient", "createBarcodeSvg", "PiiValidationError"],
+    nonPublic: [
+      "ciphertextSchema",
+      "encodeBase32",
+      "encryptPiiWithIv",
+      "getBase32EncodedLength",
+      "PII_FIELD_ORDER",
+      "PII_PAYLOAD_MAX_BYTES",
+      "PII_TEXT_PROFILE_ID",
+      "PII_TEXT_PROFILE_UNICODE_VERSION",
+      "piiFieldsSchema",
+      "resolveEnvironment",
+      "SCHEMA_RE",
+      "verifiablReferenceSchema",
+      "buildScanUrlParts",
+      "parseFrameContainer",
+      "FRAME_ASSETS_V1",
+    ],
+  },
+  {
+    package: "verifier",
+    output: join(root, "generated", "api", "node-verifier.json"),
+    required: ["VerifierClient", "VerificationRequest", "PayloadExtractionError", "isVerifiablShaped"],
+    nonPublic: [
+      "ApiTransport",
+      "transportOf",
+      "recordIdempotencyKey",
+      "isRetryableStatus",
+      "resultFromWire",
+      "readRetryAfterMs",
+      "UnexpectedShapeError",
+    ],
+  },
+];
 
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, stdio: "inherit" });
@@ -21,7 +61,7 @@ function stableSymbolKey(symbol) {
   return JSON.stringify(symbol);
 }
 
-function stabilizeReflectionIds(reference) {
+function stabilizeReflectionIds(reference, output) {
   if (!existsSync(output)) return reference;
 
   const baseline = JSON.parse(readFileSync(output, "utf8"));
@@ -70,36 +110,30 @@ function stabilizeReflectionIds(reference) {
   return reference;
 }
 
-function generate(destination) {
-  run("pnpm", ["--dir", "docs", "exec", "typedoc", "--json", destination]);
-  const reference = stabilizeReflectionIds(JSON.parse(readFileSync(destination, "utf8")));
+function generate(catalogue, destination) {
+  run("pnpm", [
+    "--dir",
+    "docs",
+    "exec",
+    "typedoc",
+    "--entryPoints",
+    `../packages/${catalogue.package}/src/index.ts`,
+    "--tsconfig",
+    `../packages/${catalogue.package}/tsconfig.json`,
+    "--json",
+    destination,
+  ]);
+  const reference = stabilizeReflectionIds(JSON.parse(readFileSync(destination, "utf8")), catalogue.output);
   const names = (reference.children ?? []).map(({ name }) => name);
 
-  const required = ["VerifiablClient", "createBarcodeSvg", "PiiValidationError"];
-  const missing = required.filter((name) => !names.includes(name));
+  const missing = catalogue.required.filter((name) => !names.includes(name));
   if (missing.length > 0) {
-    throw new Error(`Generated Node API reference is missing: ${missing.join(", ")}`);
+    throw new Error(`Generated ${reference.name} API reference is missing: ${missing.join(", ")}`);
   }
 
-  const nonPublic = [
-    "ciphertextSchema",
-    "encodeBase32",
-    "encryptPiiWithIv",
-    "getBase32EncodedLength",
-    "PII_FIELD_ORDER",
-    "PII_PAYLOAD_MAX_BYTES",
-    "PII_TEXT_PROFILE_ID",
-    "PII_TEXT_PROFILE_UNICODE_VERSION",
-    "piiFieldsSchema",
-    "resolveEnvironment",
-    "SCHEMA_RE",
-    "verifiablReferenceSchema",
-    "buildScanUrlParts",
-    "parseFrameContainer",
-    "FRAME_ASSETS_V1",
-  ].filter((name) => names.includes(name));
+  const nonPublic = catalogue.nonPublic.filter((name) => names.includes(name));
   if (nonPublic.length > 0) {
-    throw new Error(`Generated Node API reference exposes non-public APIs: ${nonPublic.join(", ")}`);
+    throw new Error(`Generated ${reference.name} API reference exposes non-public APIs: ${nonPublic.join(", ")}`);
   }
 
   writeFileSync(destination, `${JSON.stringify(reference, null, "\t")}\n`);
@@ -113,22 +147,25 @@ if (process.argv.length > (check ? 3 : 2)) {
 
 const temporaryDirectory = mkdtempSync(join(tmpdir(), "verifiabl-node-api-"));
 try {
-  const freshOutput = join(temporaryDirectory, "node.json");
-  generate(freshOutput);
-  const reference = readFileSync(freshOutput);
+  for (const catalogue of catalogues) {
+    const freshOutput = join(temporaryDirectory, `${catalogue.package}.json`);
+    generate(catalogue, freshOutput);
+    const reference = readFileSync(freshOutput);
+    const name = relative(root, catalogue.output);
 
-  if (check) {
-    if (!existsSync(output) || !readFileSync(output).equals(reference)) {
-      console.error("Generated Node API reference is stale. Run: node script/api-reference.mjs");
-      process.exitCode = 1;
+    if (check) {
+      if (!existsSync(catalogue.output) || !readFileSync(catalogue.output).equals(reference)) {
+        console.error(`${name} is stale. Run: node script/api-reference.mjs`);
+        process.exitCode = 1;
+      } else {
+        console.log(`${name} is current.`);
+      }
     } else {
-      console.log("Generated Node API reference is current.");
+      mkdirSync(dirname(catalogue.output), { recursive: true });
+      writeFileSync(catalogue.output, reference);
+      const count = JSON.parse(reference).children?.length ?? 0;
+      console.log(`Generated ${name} with ${count} public exports.`);
     }
-  } else {
-    mkdirSync(dirname(output), { recursive: true });
-    writeFileSync(output, reference);
-    const count = JSON.parse(reference).children?.length ?? 0;
-    console.log(`Generated Node API reference with ${count} public exports.`);
   }
 } finally {
   rmSync(temporaryDirectory, { recursive: true, force: true });

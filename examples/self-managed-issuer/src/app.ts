@@ -16,6 +16,7 @@ import {
   prepareNewZealandV2Payslip,
   VerifiablClient,
 } from "@verifiabl/issuer";
+import { AUSTRALIAN_PAYSLIP, NEW_ZEALAND_PAYSLIP } from "./prepared-v2.js";
 
 type Mode = "offline" | "live";
 
@@ -43,14 +44,14 @@ const PAYSLIPS: readonly ExamplePayslip[] = [
     externalId: "PAY-1001",
     country: "AU",
     pii: {
-      employeeName: "Ana Leota",
+      employeeName: "Eden Fonua",
       position: "Senior Developer",
       department: "Engineering",
       employerName: "Example Software Pty Ltd",
       employerAbn: "12 345 678 901",
       bsb: "062-000",
       accountNumber: "****5678",
-      accountName: "A Leota",
+      accountName: "E Fonua",
       address: {
         lines: ["12 Example St"],
         suburb: "Sydney",
@@ -58,27 +59,19 @@ const PAYSLIPS: readonly ExamplePayslip[] = [
         postcode: "2000",
       },
     },
-    payslipNonPii: {
-      // v2 permits a payslip with only the period end printed.
-      periodEnd: "2026-08-31",
-      paymentDate: "2026-09-04",
-      currency: "AUD",
-      gross: "9000.00",
-      paygw: "2250.00",
-      net: "6750.00",
-    },
+    payslipNonPii: AUSTRALIAN_PAYSLIP,
   },
   {
     externalId: "PAY-1002",
     country: "NZ",
     pii: {
-      employeeName: "Ana Leota",
+      employeeName: "Eden Fonua",
       irdNumber: "***-***-***",
       position: "Senior Developer",
       department: "Engineering",
       employerName: "Example Software Limited",
       accountNumber: "**-****-*******-**",
-      accountName: "A Leota",
+      accountName: "E Fonua",
       address: {
         lines: ["12 Example Street"],
         suburb: "Te Aro",
@@ -86,14 +79,7 @@ const PAYSLIPS: readonly ExamplePayslip[] = [
         postcode: "6011",
       },
     },
-    payslipNonPii: {
-      periodEnd: "2026-08-31",
-      paymentDate: "2026-09-04",
-      currency: "NZD",
-      gross: "9000.00",
-      paye: "2283.96",
-      net: "6716.04",
-    },
+    payslipNonPii: NEW_ZEALAND_PAYSLIP,
   },
 ];
 

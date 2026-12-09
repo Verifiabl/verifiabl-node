@@ -10,7 +10,7 @@
       "ecosystem": "node",
       "role": "issuer",
       "publicRepository": "Verifiabl/verifiabl-node",
-      "changelog": "CHANGELOG.md",
+      "changelog": "packages/issuer/CHANGELOG.md",
       "tags": {
         "privatePrefix": "node/issuer/v",
         "publicPrefix": "issuer/v"
@@ -20,7 +20,7 @@
           "id": "@verifiabl/issuer",
           "versionSource": {
             "kind": "json",
-            "path": "package.json",
+            "path": "packages/issuer/package.json",
             "versionProperty": "version",
             "packageIdProperty": "name"
           }
@@ -29,11 +29,46 @@
       "coupledVersionGroups": [],
       "packCommands": [
         {
+          "cwd": "packages/issuer",
           "run": [
             "pnpm",
             "pack",
             "--pack-destination",
-            "artifacts"
+            "../../artifacts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "node/verifier",
+      "ecosystem": "node",
+      "role": "verifier",
+      "publicRepository": "Verifiabl/verifiabl-node",
+      "changelog": "packages/verifier/CHANGELOG.md",
+      "tags": {
+        "privatePrefix": "node/verifier/v",
+        "publicPrefix": "verifier/v"
+      },
+      "packages": [
+        {
+          "id": "@verifiabl/verifier",
+          "versionSource": {
+            "kind": "json",
+            "path": "packages/verifier/package.json",
+            "versionProperty": "version",
+            "packageIdProperty": "name"
+          }
+        }
+      ],
+      "coupledVersionGroups": [],
+      "packCommands": [
+        {
+          "cwd": "packages/verifier",
+          "run": [
+            "pnpm",
+            "pack",
+            "--pack-destination",
+            "../../artifacts"
           ]
         }
       ]
