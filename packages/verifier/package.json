@@ -1,0 +1,59 @@
+{
+  "name": "@verifiabl/verifier",
+  "version": "0.1.0-rc.1",
+  "description": "Official Verifiabl Node.js SDK for verifiers: verify a payslip payload read from a QR code or PDF metadata with the Verifiabl API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Verifiabl/verifiabl-node.git"
+  },
+  "homepage": "https://verifiabl.io",
+  "keywords": [
+    "verifiabl",
+    "payslip",
+    "verifier",
+    "verification",
+    "sdk"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run --globals",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && pnpm check:exports",
+    "check:exports": "attw --pack ."
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "26.6.11",
+    "@verifiabl/internal-transport": "workspace:*",
+    "tsdown": "^0.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@verifiabl/internal-transport",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The OAuth, retry and deadline transport that @verifiabl/issuer and @verifiabl/verifier bundle. Never published.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --globals",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -2,6 +2,7 @@
 
 import { appendFileSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { dirname } from "node:path";
 
 const configPath = new URL("../release-target.json", import.meta.url);
 const config = JSON.parse(readFileSync(configPath, "utf8"));
@@ -114,13 +115,24 @@ function pack(targetId, version) {
   }
 }
 
+// npm publishes from a package's directory, so a JSON version source names it.
+function packageDirectories(targetId) {
+  const target = targets.find((entry) => entry.id === targetId);
+  if (!target) fail(`Unknown release target: ${targetId ?? ""}`);
+  for (const package_ of target.packages) {
+    if (package_.versionSource.kind !== "json") fail(`${package_.id} has no package.json version source`);
+    console.log(dirname(package_.versionSource.path));
+  }
+}
+
 const [command, value, version] = process.argv.slice(2);
 try {
   if (command === "validate") validate(value);
   else if (command === "validate-checkout") validateCheckout(value);
   else if (command === "verify-clean") verifyClean();
   else if (command === "pack") pack(value, version);
-  else fail("Usage: release-tool.mjs <validate TAG|validate-checkout TAG|verify-clean|pack TARGET_ID VERSION>");
+  else if (command === "package-directories") packageDirectories(value);
+  else fail("Usage: release-tool.mjs <validate TAG|validate-checkout TAG|verify-clean|pack TARGET_ID VERSION|package-directories TARGET_ID>");
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

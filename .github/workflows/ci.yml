@@ -19,13 +19,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.12.1
+          node-version: 26.13.1
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check:ci
+      - run: pnpm exec biome ci .
       - run: pnpm typecheck
       - name: Check generated API reference
         run: node script/api-reference.mjs --check
@@ -33,28 +33,26 @@ jobs:
       - run: pnpm build
       # The published tarball must type-resolve for both CommonJS and ESM
       # consumers. A dual-published package can pass every check above and still
-      # be unimportable from CJS TypeScript, which is how VER-236 shipped.
+      # be unimportable from CJS TypeScript.
       - run: pnpm check:exports
-      - run: pnpm pack --pack-destination package
+      - run: node script/pack.mjs package
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
           path: package/*.tgz
 
   runtime:
-    name: Node.js ${{ matrix.node-version }} package
+    name: Node.js ${{ matrix.node-version }} packages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 26]
+        node-version: [20, 22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-        with:
-          version: 12.3.4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
@@ -62,7 +60,7 @@ jobs:
         with:
           name: package
           path: package
-      - name: Install and exercise the packed package
+      - name: Install and exercise the packed packages
         run: node script/packed-package-check.mjs package
 
   audit:
@@ -70,10 +68,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.12.1
+          node-version: 26.13.1
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Build and development dependencies execute in trusted CI and release
@@ -84,5 +82,12 @@ jobs:
           example_audit_dir="$(mktemp -d)"
           trap 'rm -rf "$example_audit_dir"' EXIT
           cp examples/self-managed-issuer/package.json examples/self-managed-issuer/pnpm-lock.yaml "$example_audit_dir/"
+          pnpm --dir "$example_audit_dir" install --frozen-lockfile --ignore-workspace
+          pnpm --dir "$example_audit_dir" audit --audit-level=low --ignore-workspace
+      - name: Audit standalone verifier example dependencies
+        run: |
+          example_audit_dir="$(mktemp -d)"
+          trap 'rm -rf "$example_audit_dir"' EXIT
+          cp examples/verifier/payload-verifier/package.json examples/verifier/payload-verifier/pnpm-lock.yaml "$example_audit_dir/"
           pnpm --dir "$example_audit_dir" install --frozen-lockfile --ignore-workspace
           pnpm --dir "$example_audit_dir" audit --audit-level=low --ignore-workspace

@@ -3,8 +3,9 @@ name: Release
 # Publishes to npm when a GitHub release is published.
 #
 # Auth uses npm "trusted publishing" (OIDC), with no long-lived token secret.
-# One-time setup on npmjs.com after the first manual publish of "@verifiabl/issuer":
-#   @verifiabl/issuer package Settings → Trusted Publisher → GitHub Actions
+# One-time setup on npmjs.com after each package's first manual publish
+# ("@verifiabl/issuer", "@verifiabl/verifier"):
+#   package Settings → Trusted Publisher → GitHub Actions
 #   repository: Verifiabl/verifiabl-node, workflow: release.yml,
 #   environment: npm-publish
 #
@@ -38,10 +39,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.12.1
+          node-version: 26.13.1
           cache: pnpm
       # The validator and target policy are shipped with this repository.
       - name: Validate the release target and tag checkout
@@ -54,7 +55,8 @@ jobs:
       # A release tag is necessarily a detached checkout, so pnpm's
       # branch-oriented Git check cannot apply. The steps above explicitly
       # validate the tag commit and clean tree before trusted publishing.
-      # prepublishOnly runs typecheck, tests, build, and package export checks.
+      # Each package's prepublishOnly runs its typecheck, tests, build, and
+      # package export checks.
       # Stable releases explicitly update latest; prereleases use next so a
       # release candidate can never become the default npm version by accident.
       - name: Select npm dist-tag
@@ -64,4 +66,10 @@ jobs:
           else
             echo "NPM_TAG=latest" >>"$GITHUB_ENV"
           fi
-      - run: pnpm publish --provenance --access public --no-git-checks --tag "$NPM_TAG"
+      # The release target names its packages; a coupled target publishes each.
+      - name: Publish the release target's packages
+        run: |
+          directories="$(node .github/scripts/release-tool.mjs package-directories "$RELEASE_TARGET_ID")"
+          for directory in $directories; do
+            pnpm --dir "$directory" publish --provenance --access public --no-git-checks --tag "$NPM_TAG"
+          done
