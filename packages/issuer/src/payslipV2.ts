@@ -309,35 +309,22 @@ export const australianEarningsTypes = tuple([
 ]);
 
 /**
- * ABR checksum (abr.business.gov.au/Help/AbnFormat): subtract 1 from the first
- * digit, weight each digit, and the sum must divide by 89.
- */
-const ABN_WEIGHTS = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
-
-function isChecksumValidAbn(value: string): boolean {
-  const weighted = [...value].reduce(
-    (sum, character, index) =>
-      sum + (Number(character) - (index === 0 ? 1 : 0)) * (ABN_WEIGHTS[index] ?? 0),
-    0,
-  );
-  return weighted % 89 === 0;
-}
-
-/**
  * Unique Superannuation Identifier, APRA products only: a fund ABN plus a
  * 3-digit product suffix, or a SPIN (e.g. STA0100AU). A bare 11-digit ABN is
  * not accepted: that is the SMSF form, and an SMSF ABN resolves publicly to a
- * fund name that often carries the member's name.
+ * fund name that often carries the member's name. Shape only, with no ABN
+ * checksum: the API stores the identifier as the payslip prints it.
  */
 const usiSchema = z
   .string()
+  .refine((value) => !/^\d{11}$/.test(value), {
+    message:
+      "usi has 11 digits, so it looks like an ABN. Send a self-managed fund's contributions with no usi.",
+    abort: true,
+  })
   .regex(
     /^(\d{14}|[A-Z]{3}\d{4}[A-Z]{2})$/,
     "usi must be a fund ABN plus 3-digit product suffix or a SPIN",
-  )
-  .refine(
-    (value) => !/^\d{14}$/.test(value) || isChecksumValidAbn(value.slice(0, 11)),
-    "usi's leading 11 digits must be a checksum-valid ABN",
   );
 
 const australianEarningsFields = {

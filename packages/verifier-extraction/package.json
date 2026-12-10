@@ -1,0 +1,67 @@
+{
+  "name": "@verifiabl/verifier-extraction",
+  "version": "0.1.0-rc.1",
+  "description": "Optional add-on to @verifiabl/verifier: read the Verifiabl payload in a payslip PDF, image or pixels in a WebAssembly sandbox, and verify it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Verifiabl/verifiabl-node.git"
+  },
+  "homepage": "https://verifiabl.io",
+  "keywords": [
+    "verifiabl",
+    "payslip",
+    "verifier",
+    "verification",
+    "pdf",
+    "qr",
+    "sdk"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "verifiabl-extract.wasm",
+    "extraction-release.json",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run --globals",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && pnpm check:exports",
+    "check:exports": "attw --pack ."
+  },
+  "peerDependencies": {
+    "@verifiabl/verifier": "workspace:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "26.6.11",
+    "@verifiabl/verifier": "workspace:*",
+    "tsdown": "^0.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

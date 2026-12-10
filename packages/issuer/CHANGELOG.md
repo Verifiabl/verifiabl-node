@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- An AU `usi` is checked for shape only. A 14-digit `usi` whose leading 11
+  digits fail the ABN checksum is now accepted, as the API accepts it.
+- An 11-digit `usi` fails with a message that names it as a likely ABN.
+
 ## [1.2.0] - 2026-12-09
 
 ### Changed

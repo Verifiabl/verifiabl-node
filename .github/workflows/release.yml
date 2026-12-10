@@ -4,7 +4,7 @@ name: Release
 #
 # Auth uses npm "trusted publishing" (OIDC), with no long-lived token secret.
 # One-time setup on npmjs.com after each package's first manual publish
-# ("@verifiabl/issuer", "@verifiabl/verifier"):
+# ("@verifiabl/issuer", "@verifiabl/verifier", "@verifiabl/verifier-extraction"):
 #   package Settings → Trusted Publisher → GitHub Actions
 #   repository: Verifiabl/verifiabl-node, workflow: release.yml,
 #   environment: npm-publish
@@ -42,7 +42,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           cache: pnpm
       # The validator and target policy are shipped with this repository.
       - name: Validate the release target and tag checkout

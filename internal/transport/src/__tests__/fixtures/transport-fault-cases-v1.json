@@ -1,0 +1,404 @@
+{
+  "format": "verifiabl-transport-fault-cases-v1",
+  "description": "Token, retry and deadline behaviour every SDK transport must share. Each runner answers the token endpoint and API with the listed steps and checks the expectation. After the token steps run out, the token endpoint issues token-1, token-2 and so on. After the API steps run out, the last API step repeats. Outcome \"unauthorized\" means the call ends with the API's 401, as the transport reports it: a response or its auth error. tokenAgeSeconds: how old the token is when the API answers.",
+  "defaults": {
+    "maxRetries": 2,
+    "timeoutMs": 30000,
+    "retry": "transient",
+    "idempotencyKey": "key-1"
+  },
+  "cases": [
+    {
+      "name": "body-reset-retries-with-same-idempotency-key",
+      "description": "A connection reset while the body is read retries with the same Idempotency-Key.",
+      "api": [
+        {
+          "status": 200,
+          "fault": "bodyReset"
+        },
+        {
+          "status": 200,
+          "body": "{\"ok\":true}"
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 200,
+        "apiRequests": 2,
+        "tokenRequests": 1,
+        "sameIdempotencyKey": true
+      }
+    },
+    {
+      "name": "malformed-success-body-fails-without-retry-or-leak",
+      "description": "Malformed JSON in a 2xx response fails without a retry, and nothing the error exposes quotes the body.",
+      "parseBody": true,
+      "api": [
+        {
+          "status": 200,
+          "body": "{\"employee_name\":\"Ana Leota\",\"net_pay\":\"1234.56\""
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "malformedBody",
+        "apiRequests": 1,
+        "absent": [
+          "Ana Leota",
+          "1234.56"
+        ]
+      }
+    },
+    {
+      "name": "401-refreshes-the-token-once",
+      "description": "A 401 for a token two minutes old fetches a new token and retries once with it.",
+      "tokenAgeSeconds": 120,
+      "api": [
+        {
+          "status": 401
+        },
+        {
+          "status": 200,
+          "body": "{}"
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 200,
+        "apiRequests": 2,
+        "tokenRequests": 2,
+        "bearerTokens": [
+          "token-1",
+          "token-2"
+        ]
+      }
+    },
+    {
+      "name": "second-401-fails",
+      "description": "A second 401 after the refresh ends the call with that 401.",
+      "tokenAgeSeconds": 120,
+      "api": [
+        {
+          "status": 401
+        }
+      ],
+      "expect": {
+        "outcome": "unauthorized",
+        "apiRequests": 2,
+        "tokenRequests": 2
+      }
+    },
+    {
+      "name": "401-for-a-new-token-refreshes-the-token",
+      "description": "A 401 straight after the token was fetched also fetches a new token.",
+      "api": [
+        {
+          "status": 401
+        },
+        {
+          "status": 200,
+          "body": "{}"
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 200,
+        "apiRequests": 2,
+        "tokenRequests": 2
+      },
+      "differences": {
+        "ruby": "Ruby replaces a rejected token only once it is a minute old, so a 401 that comes straight after a fetch does not spend another token request."
+      }
+    },
+    {
+      "name": "408-retries-within-the-limit",
+      "description": "A 408 retries up to maxRetries, then returns the last response.",
+      "api": [
+        {
+          "status": 408
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 408,
+        "apiRequests": 3,
+        "delays": 2
+      }
+    },
+    {
+      "name": "429-retries-within-the-limit",
+      "description": "A 429 retries up to maxRetries, then returns the last response.",
+      "api": [
+        {
+          "status": 429
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 429,
+        "apiRequests": 3,
+        "delays": 2
+      }
+    },
+    {
+      "name": "500-retries-within-the-limit",
+      "description": "A 500 retries up to maxRetries, then returns the last response.",
+      "api": [
+        {
+          "status": 500
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 500,
+        "apiRequests": 3,
+        "delays": 2
+      }
+    },
+    {
+      "name": "503-retries-within-the-limit",
+      "description": "A 503 retries up to maxRetries, then returns the last response.",
+      "api": [
+        {
+          "status": 503
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 503,
+        "apiRequests": 3,
+        "delays": 2
+      }
+    },
+    {
+      "name": "network-fault-retries-within-the-limit",
+      "description": "A network fault retries up to maxRetries, then fails with the network error.",
+      "api": [
+        {
+          "fault": "network"
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "network",
+        "apiRequests": 3,
+        "delays": 2
+      }
+    },
+    {
+      "name": "400-does-not-retry",
+      "api": [
+        {
+          "status": 400
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 400,
+        "apiRequests": 1
+      }
+    },
+    {
+      "name": "retry-after-is-honoured",
+      "description": "A Retry-After that fits before the deadline is waited in full.",
+      "api": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "3"
+          }
+        },
+        {
+          "status": 200,
+          "body": "{}"
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 200,
+        "apiRequests": 2,
+        "delaysMs": [
+          3000
+        ]
+      }
+    },
+    {
+      "name": "retry-after-past-the-deadline-ends-with-the-last-response",
+      "description": "A Retry-After that would outlast the deadline ends the call with that response, without waiting.",
+      "api": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "60"
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 429,
+        "apiRequests": 1,
+        "delays": 0
+      }
+    },
+    {
+      "name": "backoff-past-the-deadline-ends-with-the-network-error",
+      "description": "A backoff that would outlast the deadline ends the call with the network error, without waiting. The first backoff is at least 250 ms.",
+      "timeoutMs": 100,
+      "api": [
+        {
+          "fault": "network"
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "network",
+        "apiRequests": 1,
+        "delays": 0
+      }
+    },
+    {
+      "name": "token-with-crlf-is-malformed",
+      "description": "A token that is not printable ASCII is a malformed token response, and the error does not quote it.",
+      "token": [
+        {
+          "status": 200,
+          "body": "{\"access_token\":\"secret-token\\r\\nx\",\"token_type\":\"Bearer\",\"expires_in\":3600}"
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 200,
+        "tokenRequests": 1,
+        "apiRequests": 0,
+        "absent": [
+          "secret-token"
+        ]
+      }
+    },
+    {
+      "name": "token-endpoint-503-retries",
+      "token": [
+        {
+          "status": 503
+        }
+      ],
+      "api": [
+        {
+          "status": 200,
+          "body": "{}"
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 200,
+        "tokenRequests": 2,
+        "apiRequests": 1,
+        "delays": 1
+      }
+    },
+    {
+      "name": "token-retry-after-past-the-deadline-fails-at-once",
+      "token": [
+        {
+          "status": 503,
+          "headers": {
+            "retry-after": "60"
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 503,
+        "tokenRequests": 1,
+        "apiRequests": 0,
+        "delays": 0
+      }
+    },
+    {
+      "name": "token-endpoint-400-does-not-retry",
+      "token": [
+        {
+          "status": 400
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 400,
+        "tokenRequests": 1,
+        "apiRequests": 0
+      }
+    },
+    {
+      "name": "token-endpoint-401-does-not-retry",
+      "token": [
+        {
+          "status": 401
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 401,
+        "tokenRequests": 1,
+        "apiRequests": 0
+      }
+    },
+    {
+      "name": "token-endpoint-403-does-not-retry",
+      "token": [
+        {
+          "status": 403
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 403,
+        "tokenRequests": 1,
+        "apiRequests": 0
+      }
+    },
+    {
+      "name": "base-url-with-credentials-is-rejected",
+      "description": "Building a client with credentials in the base URL fails, and the error does not quote them.",
+      "construct": {
+        "baseUrl": "https://user:s3cret-pass@api.example.test"
+      },
+      "expect": {
+        "outcome": "invalidSettings",
+        "absent": [
+          "s3cret-pass"
+        ]
+      }
+    },
+    {
+      "name": "token-url-with-credentials-is-rejected",
+      "construct": {
+        "tokenUrl": "https://user:s3cret-pass@auth.verifiabl.io/oauth/token"
+      },
+      "expect": {
+        "outcome": "invalidSettings",
+        "absent": [
+          "s3cret-pass"
+        ]
+      }
+    },
+    {
+      "name": "fractional-timeout-is-rejected",
+      "description": "A timeout that is not a whole number of milliseconds is rejected when the client is built.",
+      "construct": {
+        "timeoutMs": 1000.5
+      },
+      "expect": {
+        "outcome": "invalidSettings"
+      },
+      "differences": {
+        "dotnet": "Timeout is a TimeSpan, which any timer accepts.",
+        "ruby": "timeout is in seconds, and Ruby's I/O timeouts accept fractions."
+      }
+    }
+  ]
+}

@@ -488,25 +488,27 @@ describe("AU2 and NZ2 registration", () => {
     expect(supportedV2Currencies).toEqual(expect.arrayContaining(["AUD", "NZD", "JPY"]));
   });
 
-  it("validates the ABN embedded in a numeric USI", () => {
-    const payslip = {
-      ...minimalAu,
-      superannuation: [
-        {
-          contributionType: "superannuation_guarantee" as const,
-          amount: "0",
-          usi: "60905115063001",
-        },
-      ],
-    };
-
-    expect(australianPayslipV2Schema.safeParse(payslip).success).toBe(true);
-    expect(
+  it("checks a USI's shape, not the ABN checksum, and names an 11-digit value", () => {
+    const withUsi = (usi: string) =>
       australianPayslipV2Schema.safeParse({
-        ...payslip,
-        superannuation: [{ ...payslip.superannuation[0], usi: "12345678901001" }],
-      }).success,
-    ).toBe(false);
+        ...minimalAu,
+        superannuation: [
+          { contributionType: "superannuation_guarantee" as const, amount: "0", usi },
+        ],
+      });
+
+    expect(withUsi("60905115063001").success).toBe(true);
+    expect(withUsi("12345678901001").success).toBe(true);
+
+    const abn = withUsi("60905115063");
+    expect(abn.error?.issues.map((issue) => issue.message)).toEqual([
+      "usi has 11 digits, so it looks like an ABN. Send a self-managed fund's contributions with no usi.",
+    ]);
+    expect(JSON.stringify(abn.error?.issues)).not.toContain("60905115063");
+
+    expect(withUsi("TAYLORNGUYEN").error?.issues.map((issue) => issue.message)).toEqual([
+      "usi must be a fund ABN plus 3-digit product suffix or a SPIN",
+    ]);
   });
 
   it("maps both v2 schemas in batch requests", () => {

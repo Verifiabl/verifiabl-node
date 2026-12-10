@@ -47,6 +47,22 @@ const catalogues = [
       "UnexpectedShapeError",
     ],
   },
+  {
+    package: "verifier-extraction",
+    output: join(root, "generated", "api", "node-verifier-extraction.json"),
+    required: ["verifyPdf", "verifyImage", "readQrCode", "QrImage", "extractionLimits"],
+    nonPublic: [
+      "extract",
+      "compileModule",
+      "extractionModule",
+      "ReadSlots",
+      "sharedSlots",
+      "runRead",
+      "failureFor",
+      "selectQrPayload",
+      "selectMetadataPayload",
+    ],
+  },
 ];
 
 function run(command, args) {

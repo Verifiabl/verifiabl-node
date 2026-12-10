@@ -1715,25 +1715,6 @@ describe("VerifiablClient with OAuth client credentials", () => {
     expect(tokenRequests).toBe(1);
   });
 
-  it("deduplicates concurrent issuer token requests", async () => {
-    let tokenRequests = 0;
-    const fetch = oauthFetch({
-      token: () => {
-        tokenRequests += 1;
-        return tokenResponse("shared-token");
-      },
-      api: (_url, authorization) => {
-        expect(authorization).toBe("Bearer shared-token");
-        return registerResponse();
-      },
-    });
-    const client = new VerifiablClient({ auth: OAUTH, fetch });
-
-    await Promise.all([client.registerNonPii(REQUEST), client.registerNonPii(REQUEST)]);
-
-    expect(tokenRequests).toBe(1);
-  });
-
   it("refreshes the token and retries once on a 401", async () => {
     let tokenRequests = 0;
     let apiCalls = 0;
