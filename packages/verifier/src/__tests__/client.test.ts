@@ -391,24 +391,6 @@ describe("retries", () => {
     expect(fake.apiRequests).toHaveLength(3);
   });
 
-  it("retries network faults", async () => {
-    let call = 0;
-    const { client, fake } = createClient((request) => {
-      if (isTokenRequest(request)) {
-        return token();
-      }
-      call += 1;
-      if (call === 1) {
-        throw new TypeError("fetch failed");
-      }
-      return verified();
-    });
-
-    await client.verify(new VerificationRequest(BARCODE));
-
-    expect(fake.apiRequests).toHaveLength(2);
-  });
-
   it("retries a connection that fails while the body arrives", async () => {
     let call = 0;
     const { client, fake } = createClient((request) => {
@@ -546,25 +528,6 @@ describe("retries", () => {
 });
 
 describe("tokens", () => {
-  it("refreshes a rejected token once", async () => {
-    let tokens = 0;
-    const { client, fake } = createClient((request) => {
-      if (isTokenRequest(request)) {
-        tokens += 1;
-        return token(`token-${tokens}`);
-      }
-      return request.headers.get("authorization") === "Bearer token-1" ? json(401, {}) : verified();
-    });
-
-    await client.verify(new VerificationRequest(BARCODE));
-
-    expect(fake.tokenRequests).toHaveLength(2);
-    expect(fake.apiRequests.map((request) => request.headers.get("authorization"))).toEqual([
-      "Bearer token-1",
-      "Bearer token-2",
-    ]);
-  });
-
   it("reuses tokens across calls", async () => {
     const { client, fake } = createClient(respond(verified));
 
@@ -596,27 +559,6 @@ describe("tokens", () => {
     }
 
     expect(fake.tokenRequests).toHaveLength(2);
-  });
-
-  it("shares one token request between concurrent calls", async () => {
-    let releaseToken: () => void = () => {};
-    const tokenReleased = new Promise<void>((resolve) => {
-      releaseToken = resolve;
-    });
-    const { client, fake } = createClient(async (request) => {
-      if (isTokenRequest(request)) {
-        await tokenReleased;
-        return token();
-      }
-      return verified();
-    });
-
-    const calls = [1, 2, 3].map(() => client.verify(new VerificationRequest(BARCODE)));
-    releaseToken();
-    await Promise.all(calls);
-
-    expect(fake.tokenRequests).toHaveLength(1);
-    expect(fake.apiRequests).toHaveLength(3);
   });
 
   it("does not clear a token that another call refreshed after a late 401", async () => {

@@ -2,15 +2,22 @@
 
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const artifactDirectory = resolve(process.argv[2] ?? "package");
 const issuerTarball = tarball("verifiabl-issuer", "@verifiabl/issuer");
 const verifierTarball = tarball("verifiabl-verifier", "@verifiabl/verifier");
-// @verifiabl/verifier supports Node.js 22 or newer; @verifiabl/issuer supports 20 or newer.
+const extractionTarball = tarball("verifiabl-verifier-extraction", "@verifiabl/verifier-extraction");
+// The extraction module's fixtures, copied into the package's source; see its fixtures/ folder.
+const extractionFixtures = fileURLToPath(
+  new URL("../packages/verifier-extraction/fixtures/extraction/", import.meta.url),
+);
+// The verifier packages support Node.js 22 or newer; @verifiabl/issuer supports 20 or newer.
 const verifierSupported = Number(process.versions.node.split(".")[0]) >= 22;
 
 function tarball(prefix, packageName) {
@@ -88,7 +95,9 @@ try {
   if (verifierSupported) {
     checkVerifier(consumer);
   } else {
-    console.log(`Skipped @verifiabl/verifier: it does not support Node.js ${process.versions.node}`);
+    console.log(
+      `Skipped @verifiabl/verifier and @verifiabl/verifier-extraction: they do not support Node.js ${process.versions.node}`,
+    );
   }
 } finally {
   rmSync(consumer, { recursive: true, force: true });
@@ -155,6 +164,7 @@ function checkVerifier(directory) {
   run(process.execPath, ["verifier-consumer.mjs"], directory);
   run(process.execPath, ["verifier-consumer.cjs"], directory);
   checkPayloadVerifierExample(directory);
+  checkExtraction(directory);
 }
 
 /** Verifies through a fake fetch, so no request leaves the machine. */
@@ -217,4 +227,108 @@ function checkPayloadVerifierExample(directory) {
   assert.equal(empty.status, 1, empty.stderr);
   assert.match(empty.stderr, /Not verified \(NOT_VERIFIED\)/);
   assert.doesNotMatch(empty.stderr, /idempotency key/);
+}
+
+function checkExtraction(directory) {
+  run("pnpm", ["add", extractionTarball], directory);
+  const packageDirectory = join(directory, "node_modules/@verifiabl/verifier-extraction");
+  const manifest = JSON.parse(readFileSync(join(packageDirectory, "package.json"), "utf8"));
+  const core = JSON.parse(
+    readFileSync(join(directory, "node_modules/@verifiabl/verifier/package.json"), "utf8"),
+  );
+  assert.deepEqual(manifest.dependencies ?? {}, {}, "@verifiabl/verifier-extraction has no runtime dependencies");
+  assert.deepEqual(
+    manifest.peerDependencies,
+    { "@verifiabl/verifier": core.version },
+    "@verifiabl/verifier-extraction requires the core of its own version",
+  );
+  // The shipped module must be the one the extraction release published.
+  const record = JSON.parse(readFileSync(join(packageDirectory, "extraction-release.json"), "utf8"));
+  const sha256 = createHash("sha256")
+    .update(readFileSync(join(packageDirectory, "verifiabl-extract.wasm")))
+    .digest("hex");
+  assert.equal(sha256, record.sha256, "verifiabl-extract.wasm matches extraction-release.json");
+  assert.match(readFileSync(join(packageDirectory, "THIRD-PARTY-NOTICES.txt"), "utf8"), /PDFium/i);
+
+  writeFileSync(join(directory, "extraction-consumer.mjs"), extractionConsumer("import"));
+  writeFileSync(join(directory, "extraction-consumer.cjs"), extractionConsumer("require"));
+  run(process.execPath, ["extraction-consumer.mjs"], directory);
+  run(process.execPath, ["extraction-consumer.cjs"], directory);
+  checkDocumentVerifierExample(directory);
+}
+
+/** Reads the extraction module's fixtures with the packed host, and verifies through a fake verifier. */
+function extractionConsumer(loader) {
+  const load =
+    loader === "import"
+      ? 'import assert from "node:assert/strict";\nimport { readFileSync } from "node:fs";\nimport * as sdk from "@verifiabl/verifier";\nimport * as extraction from "@verifiabl/verifier-extraction";'
+      : 'const assert = require("node:assert/strict");\nconst { readFileSync } = require("node:fs");\nconst sdk = require("@verifiabl/verifier");\nconst extraction = require("@verifiabl/verifier-extraction");';
+  return `${load}
+const fixtures = ${JSON.stringify(extractionFixtures)};
+const read = (name) => readFileSync(fixtures + name);
+const verifier = {
+  verify: async (request) =>
+    new sdk.VerificationResult({
+      verifiablReference: "n5waC35dPCoRtMXW5_gJqw",
+      payslip: {},
+      employee: {},
+      decryptedAt: new Date(),
+      idempotencyKey: request.idempotencyKey,
+    }),
+};
+(async () => {
+  await extraction.loadExtractionModule();
+  const metadata = await extraction.readPdf(read("metadata.pdf"));
+  assert.ok(sdk.isVerifiablShaped(metadata.metadata));
+  const rendered = await extraction.readPdf(read("vector-qr.pdf"));
+  assert.equal(rendered.renderedPages, 1);
+  const pixels = await extraction.readQrCode(extraction.QrImage.fromGray8(read("qr.gray8"), 123, 123));
+  assert.ok(sdk.isVerifiablShaped(pixels));
+  const image = await extraction.verifyImage(verifier, read("qr.png"));
+  assert.equal(image.payload.qrCode, pixels);
+  const missing = await extraction.verifyImage(verifier, read("blank.webp")).catch((error) => error);
+  assert.ok(missing instanceof sdk.PayloadExtractionError, "the core's error class");
+  assert.equal(missing.failure, "not_found");
+  const late = await extraction.readImage(read("qr-photo.jpg"), { timeoutMs: 1 }).catch((error) => error);
+  assert.equal(late.failure, "timed_out");
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
+`;
+}
+
+/** Exit codes and messages of the document verifier example's offline paths. No request is sent. */
+function checkDocumentVerifierExample(directory) {
+  const example = join(directory, "document-verifier");
+  cpSync(new URL("../examples/verifier/document-verifier", import.meta.url), example, { recursive: true });
+  run("pnpm", ["install", "--frozen-lockfile", "--ignore-workspace"], example);
+  run("pnpm", ["add", "--ignore-workspace", verifierTarball, extractionTarball], example);
+  run("pnpm", ["build"], example);
+  const credentials = { VERIFIABL_CLIENT_ID: "example-id", VERIFIABL_CLIENT_SECRET: "example-secret" };
+  const runExample = (args, env = {}) =>
+    spawnSync(process.execPath, ["dist/app.js", ...args], {
+      cwd: example,
+      env: { PATH: process.env.PATH, ...env },
+      encoding: "utf8",
+    });
+  const pdf = join(extractionFixtures, "metadata.pdf");
+
+  assert.equal(runExample([]).status, 2);
+  assert.equal(runExample(["pdf", pdf, "extra"]).status, 2);
+  assert.equal(runExample(["pdf", join(example, "missing.pdf"), "--read-only"]).status, 2);
+  assert.equal(runExample(["pdf", pdf]).status, 2);
+
+  const metadata = runExample(["pdf", pdf, "--read-only"], credentials);
+  assert.equal(metadata.status, 0, metadata.stderr);
+  assert.match(metadata.stdout, /hasMetadata: true/);
+  assert.doesNotMatch(metadata.stdout + metadata.stderr, /2\|n5waC35dPCoRtMXW5_gJqw/);
+
+  const blank = runExample(["image", join(extractionFixtures, "blank.webp"), "--read-only"]);
+  assert.equal(blank.status, 1, blank.stderr);
+  assert.match(blank.stderr, /No Verifiabl QR code was found/);
+
+  const notImage = runExample(["image", join(extractionFixtures, "not-a-file.bin"), "--read-only"]);
+  assert.equal(notImage.status, 1, notImage.stderr);
+  assert.match(notImage.stderr, /Could not read a payload \(unreadable\)/);
 }

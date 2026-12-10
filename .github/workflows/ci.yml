@@ -22,7 +22,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec biome ci .
@@ -71,7 +71,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Build and development dependencies execute in trusted CI and release
@@ -84,10 +84,17 @@ jobs:
           cp examples/self-managed-issuer/package.json examples/self-managed-issuer/pnpm-lock.yaml "$example_audit_dir/"
           pnpm --dir "$example_audit_dir" install --frozen-lockfile --ignore-workspace
           pnpm --dir "$example_audit_dir" audit --audit-level=low --ignore-workspace
-      - name: Audit standalone verifier example dependencies
+      - name: Audit standalone payload verifier example dependencies
         run: |
           example_audit_dir="$(mktemp -d)"
           trap 'rm -rf "$example_audit_dir"' EXIT
           cp examples/verifier/payload-verifier/package.json examples/verifier/payload-verifier/pnpm-lock.yaml "$example_audit_dir/"
+          pnpm --dir "$example_audit_dir" install --frozen-lockfile --ignore-workspace
+          pnpm --dir "$example_audit_dir" audit --audit-level=low --ignore-workspace
+      - name: Audit standalone document verifier example dependencies
+        run: |
+          example_audit_dir="$(mktemp -d)"
+          trap 'rm -rf "$example_audit_dir"' EXIT
+          cp examples/verifier/document-verifier/package.json examples/verifier/document-verifier/pnpm-lock.yaml "$example_audit_dir/"
           pnpm --dir "$example_audit_dir" install --frozen-lockfile --ignore-workspace
           pnpm --dir "$example_audit_dir" audit --audit-level=low --ignore-workspace

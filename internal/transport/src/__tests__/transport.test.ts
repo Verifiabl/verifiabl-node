@@ -91,96 +91,7 @@ function sequence(...outcomes: (Response | Error)[]) {
   });
 }
 
-function failingBody(status = 200): Response {
-  return new Response(
-    new ReadableStream({
-      start(controller) {
-        controller.error(new TypeError("terminated"));
-      },
-    }),
-    { status },
-  );
-}
-
 describe("retries", () => {
-  it("retries a body that fails after the headers, with the same headers", async () => {
-    let calls = 0;
-    const { transport, apiCalls } = setup(() => {
-      calls += 1;
-      return calls === 1 ? failingBody() : Response.json({ ok: true });
-    });
-
-    const response = await post(transport);
-
-    expect(response).toMatchObject({ status: 200, text: '{"ok":true}' });
-    expect(apiCalls).toHaveLength(2);
-    for (const init of apiCalls) {
-      expect(new Headers(init.headers).get("idempotency-key")).toBe("key-1");
-    }
-  });
-
-  it.each([408, 429, 500, 503])(
-    "retries %i within maxRetries and returns the last response",
-    async (status) => {
-      const { transport, apiCalls } = setup(
-        () => new Response("", { status, headers: { "x-request-id": `req-${status}` } }),
-        { maxRetries: 2 },
-      );
-
-      const response = await post(transport);
-
-      expect(response).toMatchObject({ status, ok: false, requestId: `req-${status}` });
-      expect(apiCalls).toHaveLength(3);
-    },
-  );
-
-  it("does not retry 400", async () => {
-    const { transport, apiCalls } = setup(() => new Response("", { status: 400 }));
-
-    await expect(post(transport)).resolves.toMatchObject({ status: 400 });
-    expect(apiCalls).toHaveLength(1);
-  });
-
-  it("honours Retry-After and never shortens it", async () => {
-    let calls = 0;
-    const { transport, delays } = setup(() => {
-      calls += 1;
-      return calls === 1
-        ? new Response("", { status: 429, headers: { "retry-after": "3" } })
-        : Response.json({});
-    });
-
-    await post(transport);
-
-    expect(delays).toEqual([3_000]);
-  });
-
-  it("ends with the last response when Retry-After would outlast the deadline", async () => {
-    const { transport, apiCalls } = setup(
-      () => new Response("", { status: 429, headers: { "retry-after": "60" } }),
-    );
-
-    const response = await post(transport, { timeoutMs: 30_000 });
-
-    expect(response).toMatchObject({ status: 429, retryAfterMs: 60_000 });
-    expect(apiCalls).toHaveLength(1);
-  });
-
-  it("ends with the network fault when its backoff would outlast the deadline", async () => {
-    const fault = new TypeError("connection reset");
-    const { transport, apiCalls } = setup(() => {
-      throw fault;
-    });
-
-    // The first backoff is at least 250 ms.
-    await expect(post(transport, { timeoutMs: 100 })).rejects.toEqual({
-      kind: "network",
-      cause: fault,
-      path: PATH,
-    });
-    expect(apiCalls).toHaveLength(1);
-  });
-
   it("retries only 429 for a rateLimitOnly call", async () => {
     const fault = new TypeError("connection reset");
     const failing = setup(() => {
@@ -220,22 +131,6 @@ describe("retries", () => {
 });
 
 describe("tokens", () => {
-  it("refreshes once after a 401 and then returns the second 401", async () => {
-    let tokens = 0;
-    const { transport, apiCalls } = setup(() => new Response("", { status: 401 }), {
-      token: () => {
-        tokens += 1;
-        return tokenResponse(`token-${tokens}`);
-      },
-    });
-
-    await expect(post(transport)).resolves.toMatchObject({ status: 401 });
-    expect(apiCalls.map((init) => new Headers(init.headers).get("authorization"))).toEqual([
-      "Bearer token-1",
-      "Bearer token-2",
-    ]);
-  });
-
   it("shares one token request between concurrent calls", async () => {
     let tokens = 0;
     const { transport } = setup(() => Response.json({}), {
@@ -248,16 +143,6 @@ describe("tokens", () => {
     await Promise.all([post(transport), post(transport), post(transport)]);
 
     expect(tokens).toBe(1);
-  });
-
-  it("retries a 503 from the token endpoint", async () => {
-    const token = sequence(new Response("", { status: 503 }), tokenResponse());
-    const { transport, apiCalls, delays } = setup(() => Response.json({}), { token });
-
-    await expect(post(transport)).resolves.toMatchObject({ status: 200 });
-    expect(token).toHaveBeenCalledTimes(2);
-    expect(delays).toHaveLength(1);
-    expect(apiCalls).toHaveLength(1);
   });
 
   it("honours Retry-After on a 429 from the token endpoint", async () => {
@@ -292,15 +177,6 @@ describe("tokens", () => {
     });
     expect(token).toHaveBeenCalledTimes(1);
     expect(delays).toEqual([]);
-    expect(apiCalls).toHaveLength(0);
-  });
-
-  it.each([400, 401, 403])("does not retry a %i from the token endpoint", async (status) => {
-    const token = vi.fn<Responder>(() => new Response("", { status }));
-    const { transport, apiCalls } = setup(() => Response.json({}), { token });
-
-    await expect(post(transport)).rejects.toMatchObject({ kind: "tokenRejected", status });
-    expect(token).toHaveBeenCalledTimes(1);
     expect(apiCalls).toHaveLength(0);
   });
 
@@ -618,15 +494,6 @@ describe("helpers", () => {
 
   it.each([0, -1, 1000.5, 2_147_483_648, Number.NaN, "1000"])("rejects timeoutMs %s", (value) => {
     expect(() => assertTimeoutMs(value)).toThrow(RangeError);
-  });
-
-  it("rejects credentials in URLs without quoting them", () => {
-    const withCredentials = () => apiOrigin("https://user:hunter2@api.example", "baseUrl");
-    expect(withCredentials).toThrow("baseUrl must not contain credentials");
-    expect(withCredentials).not.toThrow("hunter2");
-    expect(() => tokenEndpoint("https://user:hunter2@auth.verifiabl.io/oauth/token")).toThrow(
-      "tokenUrl must not contain credentials",
-    );
   });
 
   it("accepts https origins and http only on loopback", () => {

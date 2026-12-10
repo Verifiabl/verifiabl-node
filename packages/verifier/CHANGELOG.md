@@ -6,6 +6,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0-rc.1] - 2026-12-10
+
 ### Added
 
 - `@verifiabl/verifier`, the verifier SDK for Node.js 22 and later. It
@@ -33,3 +35,18 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - `PayloadExtractionError` and its failure values, for extraction packages.
   - `isVerifiablShaped` recognises Verifiabl payload text. `areSamePayload`
     compares two payloads.
+- `@verifiabl/verifier-extraction`, an optional add-on to `@verifiabl/verifier`
+  for Node.js 22 and later. It reads the Verifiabl payload in a document in a
+  WebAssembly sandbox, and verifies it through any `Verifier`.
+  - `verifyPdf` and `readPdf` read a PDF's metadata payload, and render its
+    pages for a QR code only when it has none.
+  - `verifyImage` and `readImage` read the QR code in a PNG, JPEG or WebP file.
+  - `readQrCode` and `QrImage` read the QR code in gray8, RGBA or BGRA pixels
+    that you decoded.
+  - Each read has a time budget of its own, 30 seconds by default, obeys
+    `AbortSignal`, and runs on a new worker thread with at most one read for
+    each CPU at a time.
+  - No single payload gives the core's `PayloadExtractionError`. Verification
+    failures pass through unchanged.
+  - The package ships extraction module v0.1.0, its third-party notices and
+    `extraction-release.json`.

@@ -1,0 +1,3495 @@
+{
+	"schemaVersion": "2.0",
+	"id": 0,
+	"name": "@verifiabl/verifier-extraction",
+	"variant": "project",
+	"kind": 1,
+	"flags": {},
+	"children": [
+		{
+			"id": 2,
+			"name": "ImagePayload",
+			"variant": "declaration",
+			"kind": 128,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "The Verifiabl QR code found in an image file.\n\nThe payload text is encrypted, but treat it as sensitive and keep it out of\nlogs. "
+					},
+					{
+						"kind": "code",
+						"text": "`toString()`"
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "code",
+						"text": "`util.inspect`"
+					},
+					{
+						"kind": "text",
+						"text": " omit it. "
+					},
+					{
+						"kind": "code",
+						"text": "`JSON.stringify`"
+					},
+					{
+						"kind": "text",
+						"text": " does not."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 3,
+					"name": "constructor",
+					"variant": "declaration",
+					"kind": 512,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 4,
+							"name": "ImagePayload",
+							"variant": "signature",
+							"kind": 16384,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Create an instance for an adapter or test fake. This reads nothing."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`qrCode`"
+											},
+											{
+												"kind": "text",
+												"text": " is not a string or undefined."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 5,
+									"name": "qrCode",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {
+										"isOptional": true
+									},
+									"type": {
+										"type": "intrinsic",
+										"name": "string"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 2,
+								"name": "ImagePayload",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 6,
+					"name": "qrCode",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The text of the image's Verifiabl QR code, unchanged, or undefined when it has none."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
+					}
+				},
+				{
+					"id": 9,
+					"name": "[inspectSymbol]",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 10,
+							"name": "[inspectSymbol]",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 7,
+					"name": "toString",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 8,
+							"name": "toString",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Whether a QR code was found only, so the object is safe to log."
+									}
+								]
+							},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				}
+			],
+			"groups": [
+				{
+					"title": "Constructors",
+					"children": [
+						3
+					]
+				},
+				{
+					"title": "Properties",
+					"children": [
+						6
+					]
+				},
+				{
+					"title": "Methods",
+					"children": [
+						9,
+						7
+					]
+				}
+			]
+		},
+		{
+			"id": 11,
+			"name": "ImageVerificationResult",
+			"variant": "declaration",
+			"kind": 128,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "A verified image file and the QR code read from it."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 12,
+					"name": "constructor",
+					"variant": "declaration",
+					"kind": 512,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 13,
+							"name": "ImageVerificationResult",
+							"variant": "signature",
+							"kind": 16384,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Create a result for an adapter or test fake. This does not perform verification."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`payload`"
+											},
+											{
+												"kind": "text",
+												"text": " holds no QR code."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 14,
+									"name": "verification",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "@verifiabl/verifier",
+											"packagePath": "src/result.ts",
+											"qualifiedName": "VerificationResult"
+										},
+										"name": "VerificationResult",
+										"package": "@verifiabl/verifier"
+									}
+								},
+								{
+									"id": 15,
+									"name": "payload",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": 2,
+										"name": "ImagePayload",
+										"package": "@verifiabl/verifier-extraction"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 11,
+								"name": "ImageVerificationResult",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 17,
+					"name": "payload",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The QR code read from the image."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": 2,
+						"name": "ImagePayload",
+						"package": "@verifiabl/verifier-extraction"
+					}
+				},
+				{
+					"id": 16,
+					"name": "verification",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The verified payslip data, not an assessment of the image's visible contents."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@verifiabl/verifier",
+							"packagePath": "src/result.ts",
+							"qualifiedName": "VerificationResult"
+						},
+						"name": "VerificationResult",
+						"package": "@verifiabl/verifier"
+					}
+				},
+				{
+					"id": 20,
+					"name": "[inspectSymbol]",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 21,
+							"name": "[inspectSymbol]",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 18,
+					"name": "toString",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 19,
+							"name": "toString",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The reference and schema only, so the result is safe to log."
+									}
+								]
+							},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				}
+			],
+			"groups": [
+				{
+					"title": "Constructors",
+					"children": [
+						12
+					]
+				},
+				{
+					"title": "Properties",
+					"children": [
+						17,
+						16
+					]
+				},
+				{
+					"title": "Methods",
+					"children": [
+						20,
+						18
+					]
+				}
+			]
+		},
+		{
+			"id": 36,
+			"name": "PdfPayloads",
+			"variant": "declaration",
+			"kind": 128,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "The Verifiabl payload found in a PDF.\n\n"
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "readPdf",
+						"target": 62
+					},
+					{
+						"kind": "text",
+						"text": " reads the metadata payload first, and renders the pages\nfor a QR code only when there is none, so it sets at most one of\n"
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "PdfPayloads.metadata",
+						"target": 40
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "PdfPayloads.qrCode",
+						"target": 41
+					},
+					{
+						"kind": "text",
+						"text": ".\n\nThe payload text is encrypted, but treat it as sensitive and keep it out of\nlogs. "
+					},
+					{
+						"kind": "code",
+						"text": "`toString()`"
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "code",
+						"text": "`util.inspect`"
+					},
+					{
+						"kind": "text",
+						"text": " omit it. "
+					},
+					{
+						"kind": "code",
+						"text": "`JSON.stringify`"
+					},
+					{
+						"kind": "text",
+						"text": " does not."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 37,
+					"name": "constructor",
+					"variant": "declaration",
+					"kind": 512,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 38,
+							"name": "PdfPayloads",
+							"variant": "signature",
+							"kind": 16384,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Create an instance for an adapter or test fake. This reads nothing."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when a payload is not a string, or RangeError when\n  "
+											},
+											{
+												"kind": "code",
+												"text": "`renderedPages`"
+											},
+											{
+												"kind": "text",
+												"text": " is not a whole number of 0 or more."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 39,
+									"name": "init",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": 47,
+										"name": "PdfPayloadsInit",
+										"package": "@verifiabl/verifier-extraction"
+									},
+									"defaultValue": "{}"
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 36,
+								"name": "PdfPayloads",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 40,
+					"name": "metadata",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The payload in the PDF's XMP metadata, or undefined."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
+					}
+				},
+				{
+					"id": 41,
+					"name": "qrCode",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The text of the Verifiabl QR code on the PDF's pages, unchanged, or\nundefined. "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "readPdf",
+								"target": 62
+							},
+							{
+								"kind": "text",
+								"text": " leaves it undefined when it found\n"
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "PdfPayloads.metadata",
+								"target": 40
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
+					}
+				},
+				{
+					"id": 42,
+					"name": "renderedPages",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "How many pages were rendered to look for a QR code: 0 when the PDF has a metadata payload."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 45,
+					"name": "[inspectSymbol]",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 46,
+							"name": "[inspectSymbol]",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 43,
+					"name": "toString",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 44,
+							"name": "toString",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Which payloads were found and the page count only, so the object is safe to log."
+									}
+								]
+							},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				}
+			],
+			"groups": [
+				{
+					"title": "Constructors",
+					"children": [
+						37
+					]
+				},
+				{
+					"title": "Properties",
+					"children": [
+						40,
+						41,
+						42
+					]
+				},
+				{
+					"title": "Methods",
+					"children": [
+						45,
+						43
+					]
+				}
+			]
+		},
+		{
+			"id": 51,
+			"name": "PdfVerificationResult",
+			"variant": "declaration",
+			"kind": 128,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "A verified PDF and the payload found in it."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 52,
+					"name": "constructor",
+					"variant": "declaration",
+					"kind": 512,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 53,
+							"name": "PdfVerificationResult",
+							"variant": "signature",
+							"kind": 16384,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Create a result for an adapter or test fake. This does not perform verification."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`payloads`"
+											},
+											{
+												"kind": "text",
+												"text": " holds no payload."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 54,
+									"name": "verification",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "@verifiabl/verifier",
+											"packagePath": "src/result.ts",
+											"qualifiedName": "VerificationResult"
+										},
+										"name": "VerificationResult",
+										"package": "@verifiabl/verifier"
+									}
+								},
+								{
+									"id": 55,
+									"name": "payloads",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": 36,
+										"name": "PdfPayloads",
+										"package": "@verifiabl/verifier-extraction"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 51,
+								"name": "PdfVerificationResult",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 57,
+					"name": "payloads",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The payloads found in the PDF."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": 36,
+						"name": "PdfPayloads",
+						"package": "@verifiabl/verifier-extraction"
+					}
+				},
+				{
+					"id": 56,
+					"name": "verification",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The verified payslip data, not an assessment of the PDF's visible contents."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@verifiabl/verifier",
+							"packagePath": "src/result.ts",
+							"qualifiedName": "VerificationResult"
+						},
+						"name": "VerificationResult",
+						"package": "@verifiabl/verifier"
+					}
+				},
+				{
+					"id": 60,
+					"name": "[inspectSymbol]",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 61,
+							"name": "[inspectSymbol]",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 58,
+					"name": "toString",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 59,
+							"name": "toString",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The reference and schema only, so the result is safe to log."
+									}
+								]
+							},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				}
+			],
+			"groups": [
+				{
+					"title": "Constructors",
+					"children": [
+						52
+					]
+				},
+				{
+					"title": "Properties",
+					"children": [
+						57,
+						56
+					]
+				},
+				{
+					"title": "Methods",
+					"children": [
+						60,
+						58
+					]
+				}
+			]
+		},
+		{
+			"id": 71,
+			"name": "QrImage",
+			"variant": "declaration",
+			"kind": 128,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "An image's pixels, for reading its Verifiabl QR code with "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "readQrCode",
+						"target": 107
+					},
+					{
+						"kind": "text",
+						"text": ".\n\nDecode the image file with your own imaging library, then pass its pixels\nhere: rows from top to bottom, tightly packed with no row padding. Alpha is\nnot premultiplied; transparent pixels read as white. The image keeps a\nreference to the array, so do not change it while it is being read.\n"
+					},
+					{
+						"kind": "code",
+						"text": "`toString()`"
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "code",
+						"text": "`util.inspect`"
+					},
+					{
+						"kind": "text",
+						"text": " show only the size and format."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 101,
+					"name": "format",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "How each pixel is stored."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": 1,
+						"name": "PixelFormat",
+						"package": "@verifiabl/verifier-extraction"
+					}
+				},
+				{
+					"id": 100,
+					"name": "height",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The image's height in pixels."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 99,
+					"name": "width",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The image's width in pixels."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 105,
+					"name": "[inspectSymbol]",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 106,
+							"name": "[inspectSymbol]",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 103,
+					"name": "toString",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"signatures": [
+						{
+							"id": 104,
+							"name": "toString",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The size and format only, so the image is safe to log."
+									}
+								]
+							},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					]
+				},
+				{
+					"id": 77,
+					"name": "fromBgra32",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {
+						"isStatic": true
+					},
+					"signatures": [
+						{
+							"id": 78,
+							"name": "fromBgra32",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Pixels with 4 bytes each, in blue, green, red, alpha order, as Windows\nand Skia often store them."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`pixels`"
+											},
+											{
+												"kind": "text",
+												"text": " is not a Uint8Array, or RangeError when\n  the size is out of range or does not match the buffer."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 79,
+									"name": "pixels",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Uint8Array"
+										},
+										"name": "Uint8Array",
+										"package": "typescript"
+									}
+								},
+								{
+									"id": 80,
+									"name": "width",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								},
+								{
+									"id": 81,
+									"name": "height",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 71,
+								"name": "QrImage",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 82,
+					"name": "fromGray8",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {
+						"isStatic": true
+					},
+					"signatures": [
+						{
+							"id": 83,
+							"name": "fromGray8",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Greyscale pixels with 1 byte each."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`pixels`"
+											},
+											{
+												"kind": "text",
+												"text": " is not a Uint8Array, or RangeError when\n  the size is out of range or does not match the buffer."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 84,
+									"name": "pixels",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Uint8Array"
+										},
+										"name": "Uint8Array",
+										"package": "typescript"
+									}
+								},
+								{
+									"id": 85,
+									"name": "width",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								},
+								{
+									"id": 86,
+									"name": "height",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 71,
+								"name": "QrImage",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				},
+				{
+					"id": 72,
+					"name": "fromRgba32",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {
+						"isStatic": true
+					},
+					"signatures": [
+						{
+							"id": 73,
+							"name": "fromRgba32",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Pixels with 4 bytes each, in red, green, blue, alpha order."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@throws",
+										"content": [
+											{
+												"kind": "text",
+												"text": "TypeError when "
+											},
+											{
+												"kind": "code",
+												"text": "`pixels`"
+											},
+											{
+												"kind": "text",
+												"text": " is not a Uint8Array, or RangeError when\n  the size is out of range or does not match the buffer."
+											}
+										]
+									}
+								]
+							},
+							"parameters": [
+								{
+									"id": 74,
+									"name": "pixels",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Uint8Array"
+										},
+										"name": "Uint8Array",
+										"package": "typescript"
+									}
+								},
+								{
+									"id": 75,
+									"name": "width",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								},
+								{
+									"id": 76,
+									"name": "height",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
+								}
+							],
+							"type": {
+								"type": "reference",
+								"target": 71,
+								"name": "QrImage",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						}
+					]
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						101,
+						100,
+						99
+					]
+				},
+				{
+					"title": "Methods",
+					"children": [
+						105,
+						103,
+						77,
+						82,
+						72
+					]
+				}
+			]
+		},
+		{
+			"id": 120,
+			"name": "DocumentVerifyOptions",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Options for "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "verifyPdf",
+						"target": 66
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "verifyImage",
+						"target": 26
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 121,
+					"name": "idempotencyKey",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The key of an earlier attempt to verify this document: a failure's\n"
+							},
+							{
+								"kind": "code",
+								"text": "`idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": ", or one you saved before the first attempt. Leave unset\nfor a new verification. See "
+							},
+							{
+								"kind": "code",
+								"text": "`VerificationRequest.idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nThe signal in these options aborts both the read and the verification."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "string"
+					}
+				},
+				{
+					"id": 123,
+					"name": "signal",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Aborts the read. An abort rejects with the signal's reason, not a\n"
+							},
+							{
+								"kind": "code",
+								"text": "`PayloadExtractionError`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@types/node",
+							"packagePath": "web-globals/abortcontroller.d.ts",
+							"qualifiedName": "__global.AbortSignal"
+						},
+						"name": "AbortSignal",
+						"package": "@types/node",
+						"qualifiedName": "__global.AbortSignal"
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": 119,
+						"name": "ReadOptions.signal"
+					}
+				},
+				{
+					"id": 122,
+					"name": "timeoutMs",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Time budget for the read, in whole milliseconds, including reading a\nstream. Defaults to 30000, and is at most 2147483647, the longest a Node\ntimer can wait. It is separate from the verifier client's\n"
+							},
+							{
+								"kind": "code",
+								"text": "`timeoutMs`"
+							},
+							{
+								"kind": "text",
+								"text": ", which covers the verification call that follows."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": 118,
+						"name": "ReadOptions.timeoutMs"
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						121,
+						123,
+						122
+					]
+				}
+			],
+			"extendedTypes": [
+				{
+					"type": "reference",
+					"target": 117,
+					"name": "ReadOptions",
+					"package": "@verifiabl/verifier-extraction"
+				}
+			]
+		},
+		{
+			"id": 31,
+			"name": "LoadOptions",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Options for "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "loadExtractionModule",
+						"target": 33
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 32,
+					"name": "signal",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Ends the wait. Compiling continues, so a later call finds it done."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@types/node",
+							"packagePath": "web-globals/abortcontroller.d.ts",
+							"qualifiedName": "__global.AbortSignal"
+						},
+						"name": "AbortSignal",
+						"package": "@types/node",
+						"qualifiedName": "__global.AbortSignal"
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						32
+					]
+				}
+			]
+		},
+		{
+			"id": 47,
+			"name": "PdfPayloadsInit",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "The values of a "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "PdfPayloads",
+						"target": 36
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 48,
+					"name": "metadata",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The payload in the PDF's XMP metadata."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "string"
+					}
+				},
+				{
+					"id": 49,
+					"name": "qrCode",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The text of the Verifiabl QR code on the PDF's pages."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "string"
+					}
+				},
+				{
+					"id": 50,
+					"name": "renderedPages",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "How many pages were rendered to look for a QR code. Defaults to 0."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						48,
+						49,
+						50
+					]
+				}
+			]
+		},
+		{
+			"id": 117,
+			"name": "ReadOptions",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Options for a read."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 119,
+					"name": "signal",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Aborts the read. An abort rejects with the signal's reason, not a\n"
+							},
+							{
+								"kind": "code",
+								"text": "`PayloadExtractionError`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@types/node",
+							"packagePath": "web-globals/abortcontroller.d.ts",
+							"qualifiedName": "__global.AbortSignal"
+						},
+						"name": "AbortSignal",
+						"package": "@types/node",
+						"qualifiedName": "__global.AbortSignal"
+					}
+				},
+				{
+					"id": 118,
+					"name": "timeoutMs",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Time budget for the read, in whole milliseconds, including reading a\nstream. Defaults to 30000, and is at most 2147483647, the longest a Node\ntimer can wait. It is separate from the verifier client's\n"
+							},
+							{
+								"kind": "code",
+								"text": "`timeoutMs`"
+							},
+							{
+								"kind": "text",
+								"text": ", which covers the verification call that follows."
+							}
+						]
+					},
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						119,
+						118
+					]
+				}
+			],
+			"extendedBy": [
+				{
+					"type": "reference",
+					"target": 120,
+					"name": "DocumentVerifyOptions"
+				}
+			]
+		},
+		{
+			"id": 111,
+			"name": "DocumentSource",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "A PDF or image file: its bytes, a Node "
+					},
+					{
+						"kind": "code",
+						"text": "`Readable`"
+					},
+					{
+						"kind": "text",
+						"text": " such as\n"
+					},
+					{
+						"kind": "code",
+						"text": "`fs.createReadStream`"
+					},
+					{
+						"kind": "text",
+						"text": ", or a web "
+					},
+					{
+						"kind": "code",
+						"text": "`ReadableStream`"
+					},
+					{
+						"kind": "text",
+						"text": " such as a "
+					},
+					{
+						"kind": "code",
+						"text": "`fetch`"
+					},
+					{
+						"kind": "text",
+						"text": " response\nbody. A stream is read to its end; a read that stops early destroys a\n"
+					},
+					{
+						"kind": "code",
+						"text": "`Readable`"
+					},
+					{
+						"kind": "text",
+						"text": " or cancels a "
+					},
+					{
+						"kind": "code",
+						"text": "`ReadableStream`"
+					},
+					{
+						"kind": "text",
+						"text": ". Wrap another async iterable with\n"
+					},
+					{
+						"kind": "code",
+						"text": "`Readable.from`"
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				]
+			},
+			"type": {
+				"type": "union",
+				"types": [
+					{
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Uint8Array"
+						},
+						"name": "Uint8Array",
+						"package": "typescript"
+					},
+					{
+						"type": "reference",
+						"target": {
+							"packageName": "@types/node",
+							"packagePath": "stream.d.ts",
+							"qualifiedName": "Stream.Readable"
+						},
+						"name": "Readable",
+						"package": "@types/node",
+						"qualifiedName": "Stream.Readable"
+					},
+					{
+						"type": "reference",
+						"target": {
+							"packageName": "@types/node",
+							"packagePath": "web-globals/streams.d.ts",
+							"qualifiedName": "__global.ReadableStream"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": {
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
+									"qualifiedName": "Uint8Array"
+								},
+								"name": "Uint8Array",
+								"package": "typescript"
+							}
+						],
+						"name": "ReadableStream",
+						"package": "@types/node",
+						"qualifiedName": "__global.ReadableStream"
+					}
+				]
+			}
+		},
+		{
+			"id": 1,
+			"name": "PixelFormat",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"type": {
+				"type": "union",
+				"types": [
+					{
+						"type": "literal",
+						"value": "gray8"
+					},
+					{
+						"type": "literal",
+						"value": "rgba32"
+					},
+					{
+						"type": "literal",
+						"value": "bgra32"
+					}
+				]
+			}
+		},
+		{
+			"id": 112,
+			"name": "extractionLimits",
+			"variant": "declaration",
+			"kind": 32,
+			"flags": {
+				"isConst": true
+			},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "The limits each read applies. Payslip files are untrusted input, so a read\nrefuses anything larger or more complex than a payslip needs."
+					}
+				]
+			},
+			"type": {
+				"type": "reference",
+				"target": {
+					"packageName": "typescript",
+					"packagePath": "lib/lib.es5.d.ts",
+					"qualifiedName": "Readonly"
+				},
+				"typeArguments": [
+					{
+						"type": "reflection",
+						"declaration": {
+							"id": 113,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"children": [
+								{
+									"id": 114,
+									"name": "maxFileBytes",
+									"variant": "declaration",
+									"kind": 1024,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "The largest PDF or image file read: 20 MiB, the same limit as the Verifiabl portal."
+											}
+										]
+									},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									},
+									"defaultValue": "MAX_FILE_BYTES"
+								},
+								{
+									"id": 116,
+									"name": "maxPdfPages",
+									"variant": "declaration",
+									"kind": 1024,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "The most pages rendered. A longer PDF without a metadata payload is refused rather than read in part."
+											}
+										]
+									},
+									"type": {
+										"type": "literal",
+										"value": 50
+									},
+									"defaultValue": "50"
+								},
+								{
+									"id": 115,
+									"name": "maxPixels",
+									"variant": "declaration",
+									"kind": 1024,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "The most pixels in an image, or a rendered PDF page: 50 megapixels, more than an A4 page scanned at 600 dpi."
+											}
+										]
+									},
+									"type": {
+										"type": "literal",
+										"value": 50000000
+									},
+									"defaultValue": "50_000_000"
+								}
+							],
+							"groups": [
+								{
+									"title": "Properties",
+									"children": [
+										114,
+										116,
+										115
+									]
+								}
+							]
+						}
+					}
+				],
+				"name": "Readonly",
+				"package": "typescript"
+			},
+			"defaultValue": "..."
+		},
+		{
+			"id": 33,
+			"name": "loadExtractionModule",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 34,
+					"name": "loadExtractionModule",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Compile the extraction module now, instead of during the first read.\n\nThe first read in a process compiles the module. Later calls return at\nonce. Each read waits for this before its time budget starts, so the budget\ncovers only the file. Call it at startup so the first file does not wait.\n\nRejects with the signal's reason when it aborts, and with an "
+							},
+							{
+								"kind": "code",
+								"text": "`Error`"
+							},
+							{
+								"kind": "text",
+								"text": " when\nthe module cannot be loaded, such as when the package is incomplete. No\nfile causes that."
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 35,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 31,
+								"name": "LoadOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "intrinsic",
+								"name": "void"
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		},
+		{
+			"id": 22,
+			"name": "readImage",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 23,
+					"name": "readImage",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Read the Verifiabl QR code in a PNG, JPEG or WebP file, such as a photo or\nscreenshot of a payslip, without verifying it.\n\nThe file is decoded and its QR codes are read in the WebAssembly sandbox,\nwithin "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "ReadOptions.timeoutMs",
+								"target": 118
+							},
+							{
+								"kind": "text",
+								"text": ", with at most one read for each CPU at\na time in each thread. Only QR codes shaped like a Verifiabl payload\nare read; other codes in the image are ignored. Scan links are never\nfetched, and the text is returned unchanged."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "The QR code found, or an "
+									},
+									{
+										"kind": "inline-tag",
+										"tag": "@link",
+										"text": "ImagePayload",
+										"target": 2
+									},
+									{
+										"kind": "text",
+										"text": " without one."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "PayloadExtractionError when the file is too large, cannot be\n  decoded, shows two different Verifiabl QR codes, or reading took longer\n  than the time budget."
+									}
+								]
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 24,
+							"name": "file",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The image file's bytes, or a stream of them, of at most\n  "
+									},
+									{
+										"kind": "inline-tag",
+										"tag": "@link",
+										"text": "extractionLimits",
+										"target": 112
+									},
+									{
+										"kind": "text",
+										"text": ".maxFileBytes."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": 111,
+								"name": "DocumentSource",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						},
+						{
+							"id": 25,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 117,
+								"name": "ReadOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": 2,
+								"name": "ImagePayload",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		},
+		{
+			"id": 62,
+			"name": "readPdf",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 63,
+					"name": "readPdf",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Read the Verifiabl payload in a payslip PDF, without verifying it: its\nmetadata payload, or its QR code when it has none.\n\nThe metadata payload is the XMP property "
+							},
+							{
+								"kind": "code",
+								"text": "`payload`"
+							},
+							{
+								"kind": "text",
+								"text": " in the\n"
+							},
+							{
+								"kind": "code",
+								"text": "`https://verifiabl.io/ns/`"
+							},
+							{
+								"kind": "text",
+								"text": " namespace. Only when the PDF has none are its\npages rendered and read for a QR code, so a code drawn as vector shapes is\nfound as well as one in an image. The payload is returned unchanged.\n\nThe PDF is read in the WebAssembly sandbox, within\n"
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "ReadOptions.timeoutMs",
+								"target": 118
+							},
+							{
+								"kind": "text",
+								"text": ", with at most one read for each CPU at a time\nin each thread. The budget starts once the module is compiled, which\nthe first read in a process waits for; see "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "loadExtractionModule",
+								"target": 33
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "The payload found: the metadata payload, the QR code, or neither."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "PayloadExtractionError when the PDF is too large, cannot be read,\n  holds two different metadata payloads, has no metadata payload and has\n  too many pages or two different QR codes, or reading took longer than the\n  time budget."
+									}
+								]
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 64,
+							"name": "pdf",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The PDF's bytes, or a stream of them, of at most\n  "
+									},
+									{
+										"kind": "inline-tag",
+										"tag": "@link",
+										"text": "extractionLimits",
+										"target": 112
+									},
+									{
+										"kind": "text",
+										"text": ".maxFileBytes."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": 111,
+								"name": "DocumentSource",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						},
+						{
+							"id": 65,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 117,
+								"name": "ReadOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": 36,
+								"name": "PdfPayloads",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		},
+		{
+			"id": 107,
+			"name": "readQrCode",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 108,
+					"name": "readQrCode",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Read the Verifiabl QR code in pixels that you decoded with your own imaging\nlibrary, within "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "ReadOptions.timeoutMs",
+								"target": 118
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nThe pixels are read in the WebAssembly sandbox with ZXing-C++, as an image\nfile is, so a code reads the same from a file and from its pixels. Only QR\ncodes shaped like a Verifiabl payload are read; other codes are ignored.\nScan links are never fetched, and the text is returned unchanged. Copies of\nthe same payload count once.\n\nThe sandbox covers only the QR read. Your imaging library decodes the file\nin your process, where the sandbox does not contain it. To decode an\nuntrusted file in the sandbox too, use "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "readImage",
+								"target": 22
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nThe pixels are copied into the sandbox when the read starts, after any wait\nfor a free slot, so do not change the array until the call ends."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "The QR code text, unchanged, or undefined when the image has no\n  readable Verifiabl QR code."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "PayloadExtractionError when the image has two different Verifiabl\n  QR codes, reading it needs more memory or finds more QR code text than a\n  payslip needs, or reading took longer than the time budget."
+									}
+								]
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 109,
+							"name": "image",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 71,
+								"name": "QrImage",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						},
+						{
+							"id": 110,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 117,
+								"name": "ReadOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "union",
+								"types": [
+									{
+										"type": "intrinsic",
+										"name": "string"
+									},
+									{
+										"type": "intrinsic",
+										"name": "undefined"
+									}
+								]
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		},
+		{
+			"id": 26,
+			"name": "verifyImage",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 27,
+					"name": "verifyImage",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Read the Verifiabl QR code in a PNG, JPEG or WebP file and verify it with\n"
+							},
+							{
+								"kind": "code",
+								"text": "`verifier.verify`"
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nEach call without "
+							},
+							{
+								"kind": "code",
+								"text": "`idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": " is a new verification with a new key.\nTo retry a failed call without a second charge, pass the failure's\n"
+							},
+							{
+								"kind": "code",
+								"text": "`idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": " within 1 hour. Reading takes up to\n"
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "ReadOptions.timeoutMs",
+								"target": 118
+							},
+							{
+								"kind": "text",
+								"text": " and verification up to the client's own\ntimeout, so the call can take their sum."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "The verified payslip and the QR code it was read from."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "PayloadExtractionError when no single Verifiabl QR code could be\n  read. Nothing was sent to Verifiabl. Any error from "
+									},
+									{
+										"kind": "code",
+										"text": "`verifier.verify`"
+									},
+									{
+										"kind": "text",
+										"text": "\n  passes through unchanged."
+									}
+								]
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 28,
+							"name": "verifier",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Any verifier, including a fake or decorator."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": {
+									"packageName": "@verifiabl/verifier",
+									"packagePath": "src/client.ts",
+									"qualifiedName": "Verifier"
+								},
+								"name": "Verifier",
+								"package": "@verifiabl/verifier"
+							}
+						},
+						{
+							"id": 29,
+							"name": "file",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The image file's bytes, or a stream of them. A stream is read to\n  its end, so to retry, pass the bytes again or open the file again."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": 111,
+								"name": "DocumentSource",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						},
+						{
+							"id": 30,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 120,
+								"name": "DocumentVerifyOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": 11,
+								"name": "ImageVerificationResult",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		},
+		{
+			"id": 66,
+			"name": "verifyPdf",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"signatures": [
+				{
+					"id": 67,
+					"name": "verifyPdf",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Read a payslip PDF's metadata payload, or its QR code when it has none,\nand verify it with "
+							},
+							{
+								"kind": "code",
+								"text": "`verifier.verify`"
+							},
+							{
+								"kind": "text",
+								"text": ". The PDF's pages are rendered only\nwhen there is no metadata payload.\n\nEach call without "
+							},
+							{
+								"kind": "code",
+								"text": "`idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": " is a new verification with a new key.\nTo retry a failed call without a second charge, pass the failure's\n"
+							},
+							{
+								"kind": "code",
+								"text": "`idempotencyKey`"
+							},
+							{
+								"kind": "text",
+								"text": " within 1 hour. Reading takes up to\n"
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "ReadOptions.timeoutMs",
+								"target": 118
+							},
+							{
+								"kind": "text",
+								"text": " and verification up to the client's own\ntimeout, so the call can take their sum."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "The verified payslip and the payload it was read from."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "PayloadExtractionError when no single payload could be read.\n  Nothing was sent to Verifiabl. Any error from "
+									},
+									{
+										"kind": "code",
+										"text": "`verifier.verify`"
+									},
+									{
+										"kind": "text",
+										"text": " passes\n  through unchanged."
+									}
+								]
+							}
+						]
+					},
+					"parameters": [
+						{
+							"id": 68,
+							"name": "verifier",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "Any verifier, including a fake or decorator."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": {
+									"packageName": "@verifiabl/verifier",
+									"packagePath": "src/client.ts",
+									"qualifiedName": "Verifier"
+								},
+								"name": "Verifier",
+								"package": "@verifiabl/verifier"
+							}
+						},
+						{
+							"id": 69,
+							"name": "pdf",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The PDF's bytes, or a stream of them. A stream is read to its\n  end, so to retry, pass the bytes again or open the file again."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": 111,
+								"name": "DocumentSource",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						},
+						{
+							"id": 70,
+							"name": "options",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 120,
+								"name": "DocumentVerifyOptions",
+								"package": "@verifiabl/verifier-extraction"
+							},
+							"defaultValue": "{}"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Promise"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": 51,
+								"name": "PdfVerificationResult",
+								"package": "@verifiabl/verifier-extraction"
+							}
+						],
+						"name": "Promise",
+						"package": "typescript"
+					}
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"title": "Classes",
+			"children": [
+				2,
+				11,
+				36,
+				51,
+				71
+			]
+		},
+		{
+			"title": "Interfaces",
+			"children": [
+				120,
+				31,
+				47,
+				117
+			]
+		},
+		{
+			"title": "Type Aliases",
+			"children": [
+				111,
+				1
+			]
+		},
+		{
+			"title": "Variables",
+			"children": [
+				112
+			]
+		},
+		{
+			"title": "Functions",
+			"children": [
+				33,
+				22,
+				62,
+				107,
+				26,
+				66
+			]
+		}
+	],
+	"packageName": "@verifiabl/verifier-extraction",
+	"symbolIdMap": {
+		"0": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/index.ts",
+			"qualifiedName": ""
+		},
+		"1": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/host/extract.ts",
+			"qualifiedName": "PixelFormat"
+		},
+		"2": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload"
+		},
+		"3": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.__constructor"
+		},
+		"4": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload"
+		},
+		"5": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "qrCode"
+		},
+		"6": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.qrCode"
+		},
+		"7": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.toString"
+		},
+		"8": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.toString"
+		},
+		"9": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.[inspectSymbol]"
+		},
+		"10": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImagePayload.[inspectSymbol]"
+		},
+		"11": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult"
+		},
+		"12": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.__constructor"
+		},
+		"13": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult"
+		},
+		"14": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "verification"
+		},
+		"15": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "payload"
+		},
+		"16": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.verification"
+		},
+		"17": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.payload"
+		},
+		"18": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.toString"
+		},
+		"19": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.toString"
+		},
+		"20": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.[inspectSymbol]"
+		},
+		"21": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "ImageVerificationResult.[inspectSymbol]"
+		},
+		"22": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "readImage"
+		},
+		"23": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "readImage"
+		},
+		"24": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "file"
+		},
+		"25": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "options"
+		},
+		"26": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "verifyImage"
+		},
+		"27": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "verifyImage"
+		},
+		"28": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "verifier"
+		},
+		"29": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "file"
+		},
+		"30": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/image.ts",
+			"qualifiedName": "options"
+		},
+		"31": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/module.ts",
+			"qualifiedName": "LoadOptions"
+		},
+		"32": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/module.ts",
+			"qualifiedName": "LoadOptions.signal"
+		},
+		"33": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/module.ts",
+			"qualifiedName": "loadExtractionModule"
+		},
+		"34": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/module.ts",
+			"qualifiedName": "loadExtractionModule"
+		},
+		"35": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/module.ts",
+			"qualifiedName": "options"
+		},
+		"36": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads"
+		},
+		"37": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.__constructor"
+		},
+		"38": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads"
+		},
+		"39": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "init"
+		},
+		"40": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.metadata"
+		},
+		"41": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.qrCode"
+		},
+		"42": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.renderedPages"
+		},
+		"43": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.toString"
+		},
+		"44": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.toString"
+		},
+		"45": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.[inspectSymbol]"
+		},
+		"46": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloads.[inspectSymbol]"
+		},
+		"47": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloadsInit"
+		},
+		"48": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloadsInit.metadata"
+		},
+		"49": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloadsInit.qrCode"
+		},
+		"50": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfPayloadsInit.renderedPages"
+		},
+		"51": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult"
+		},
+		"52": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.__constructor"
+		},
+		"53": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult"
+		},
+		"54": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "verification"
+		},
+		"55": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "payloads"
+		},
+		"56": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.verification"
+		},
+		"57": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.payloads"
+		},
+		"58": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.toString"
+		},
+		"59": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.toString"
+		},
+		"60": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.[inspectSymbol]"
+		},
+		"61": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "PdfVerificationResult.[inspectSymbol]"
+		},
+		"62": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "readPdf"
+		},
+		"63": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "readPdf"
+		},
+		"64": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "pdf"
+		},
+		"65": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "options"
+		},
+		"66": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "verifyPdf"
+		},
+		"67": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "verifyPdf"
+		},
+		"68": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "verifier"
+		},
+		"69": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "pdf"
+		},
+		"70": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/pdf.ts",
+			"qualifiedName": "options"
+		},
+		"71": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage"
+		},
+		"72": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromRgba32"
+		},
+		"73": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromRgba32"
+		},
+		"74": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "pixels"
+		},
+		"75": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "width"
+		},
+		"76": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "height"
+		},
+		"77": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromBgra32"
+		},
+		"78": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromBgra32"
+		},
+		"79": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "pixels"
+		},
+		"80": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "width"
+		},
+		"81": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "height"
+		},
+		"82": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromGray8"
+		},
+		"83": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.fromGray8"
+		},
+		"84": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "pixels"
+		},
+		"85": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "width"
+		},
+		"86": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "height"
+		},
+		"99": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.width"
+		},
+		"100": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.height"
+		},
+		"101": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.format"
+		},
+		"103": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.toString"
+		},
+		"104": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.toString"
+		},
+		"105": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.[inspectSymbol]"
+		},
+		"106": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "QrImage.[inspectSymbol]"
+		},
+		"107": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "readQrCode"
+		},
+		"108": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "readQrCode"
+		},
+		"109": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "image"
+		},
+		"110": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/qr.ts",
+			"qualifiedName": "options"
+		},
+		"111": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "DocumentSource"
+		},
+		"112": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "extractionLimits"
+		},
+		"113": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "__object"
+		},
+		"114": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "__object.maxFileBytes"
+		},
+		"115": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "__object.maxPixels"
+		},
+		"116": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "__object.maxPdfPages"
+		},
+		"117": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "ReadOptions"
+		},
+		"118": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "ReadOptions.timeoutMs"
+		},
+		"119": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "ReadOptions.signal"
+		},
+		"120": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/verify.ts",
+			"qualifiedName": "DocumentVerifyOptions"
+		},
+		"121": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/verify.ts",
+			"qualifiedName": "DocumentVerifyOptions.idempotencyKey"
+		},
+		"122": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "ReadOptions.timeoutMs"
+		},
+		"123": {
+			"packageName": "@verifiabl/verifier-extraction",
+			"packagePath": "src/read.ts",
+			"qualifiedName": "ReadOptions.signal"
+		}
+	},
+	"files": {
+		"entries": {
+			"1": "../packages/verifier-extraction/src/index.ts"
+		},
+		"reflections": {
+			"1": 0
+		}
+	}
+}

@@ -282,6 +282,27 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))
 
+  packages/verifier-extraction:
+    devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: ^0.18.5
+        version: 0.18.5
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      '@verifiabl/verifier':
+        specifier: workspace:*
+        version: link:../verifier
+      tsdown:
+        specifier: ^0.23.0
+        version: 0.23.3(@arethetypeswrong/core@0.18.5)(typescript@7.0.2)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1))
+
 packages:
 
   '@andrewbranch/untar.js@1.0.3':

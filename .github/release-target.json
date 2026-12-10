@@ -58,12 +58,35 @@
             "versionProperty": "version",
             "packageIdProperty": "name"
           }
+        },
+        {
+          "id": "@verifiabl/verifier-extraction",
+          "versionSource": {
+            "kind": "json",
+            "path": "packages/verifier-extraction/package.json",
+            "versionProperty": "version",
+            "packageIdProperty": "name"
+          }
         }
       ],
-      "coupledVersionGroups": [],
+      "coupledVersionGroups": [
+        [
+          "@verifiabl/verifier",
+          "@verifiabl/verifier-extraction"
+        ]
+      ],
       "packCommands": [
         {
           "cwd": "packages/verifier",
+          "run": [
+            "pnpm",
+            "pack",
+            "--pack-destination",
+            "../../artifacts"
+          ]
+        },
+        {
+          "cwd": "packages/verifier-extraction",
           "run": [
             "pnpm",
             "pack",

@@ -2,7 +2,7 @@
 
 `@verifiabl/verifier` is the Verifiabl verifier SDK for Node.js. You give it a payload from a QR code or PDF metadata. Verifiabl checks the payload and returns the payslip data that its issuer registered.
 
-The SDK holds no decryption keys, parses no PDFs or images, never fetches scan links and has no runtime dependencies. To read payloads from documents, use your own libraries.
+The SDK holds no decryption keys, parses no PDFs or images, never fetches scan links and has no runtime dependencies. To read payloads from documents, use the optional [`@verifiabl/verifier-extraction`](https://www.npmjs.com/package/@verifiabl/verifier-extraction) add-on or your own libraries.
 
 A successful verification shows that the payload matches the record that its issuer registered. It does not examine the rest of the document. It does not show that the data of the issuer is correct or current, or that the applicant is the person named.
 
@@ -84,7 +84,7 @@ This example keeps the exact money string, and fails on a missing field or an un
 | Error | Meaning | Retry |
 | --- | --- | --- |
 | `VerifierRejectedError`, code `NOT_VERIFIED` | The payload could not be verified. | No |
-| `PayloadExtractionError` | Only from an extraction package. No single payload was read from the document, so the SDK sent nothing. `failure` gives the reason. This is not a failed verification. | If `isRetryable`: only `timed_out`, which can succeed with less load |
+| `PayloadExtractionError` | Only from an extraction package, such as `@verifiabl/verifier-extraction`. No single payload was read from the document, so the SDK sent nothing. `failure` gives the reason. This is not a failed verification. | If `isRetryable`: only `timed_out`, which can succeed with less load |
 | `VerifierAuthError` | Authentication failed. If it is not retryable, check the client ID, the secret, the permissions and the environment. | If `isRetryable` |
 | `VerifierServiceError` | Verifiabl returned an error, such as an outage, a rate limit or a malformed request. Give `requestId` to Verifiabl support. | If `isRetryable` |
 | `VerifierTimeoutError`, `VerifierTransportError` | The deadline expired, the connection failed, or a successful response was malformed. A malformed response is not retryable: report it. It is not a failed verification. | If `isRetryable` |
@@ -208,6 +208,18 @@ const request = new VerificationRequest(extractedPayload, { idempotencyKey: save
 A key is valid for one payslip, for 1 hour from its first use. Do not use one key for different verifications.
 
 ## Read payloads from documents
+
+The optional [`@verifiabl/verifier-extraction`](https://www.npmjs.com/package/@verifiabl/verifier-extraction) add-on reads the payload in a payslip PDF or image in a WebAssembly sandbox, and verifies it through any `Verifier`:
+
+```ts
+import { readFile } from "node:fs/promises";
+import { verifyPdf } from "@verifiabl/verifier-extraction";
+
+const result = await verifyPdf(verifier, await readFile("payslip.pdf"), { signal });
+const verified = result.verification;
+```
+
+It verifies the metadata payload of the PDF, and reads its QR code only when there is no metadata payload. If no single payload can be read, it throws `PayloadExtractionError` and sends nothing. See its README for images, pixels, limits and the sandbox.
 
 If you read PDFs or QR codes with your own libraries, send the metadata payload of the PDF, or the QR code text if there is no metadata payload, without change:
 
