@@ -60,14 +60,25 @@ export class VerifiablApiError extends Error {
    * retried. Quote it to Verifiabl support.
    */
   readonly requestId: string | undefined;
+  /**
+   * Wait the server asked for in `Retry-After`, in milliseconds. Undefined if
+   * absent or unusable. Does not mean the request is safe to retry.
+   */
+  readonly retryAfterMs: number | undefined;
 
-  constructor(status: number, body: VerifiablErrorBody | undefined, requestId?: string) {
+  constructor(
+    status: number,
+    body: VerifiablErrorBody | undefined,
+    requestId?: string,
+    retryAfterMs?: number,
+  ) {
     super(body?.error ?? `Verifiabl API request failed with status ${status}`);
     this.name = "VerifiablApiError";
     this.status = status;
     this.code = body?.code ?? "INTERNAL_ERROR";
     this.body = body;
     this.requestId = requestId;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -88,8 +99,13 @@ const IV_REUSE_MESSAGE =
  * same result.
  */
 export class VerifiablIvReuseError extends VerifiablApiError {
-  constructor(status: number, body: VerifiablErrorBody | undefined, requestId?: string) {
-    super(status, body, requestId);
+  constructor(
+    status: number,
+    body: VerifiablErrorBody | undefined,
+    requestId?: string,
+    retryAfterMs?: number,
+  ) {
+    super(status, body, requestId, retryAfterMs);
     this.name = "VerifiablIvReuseError";
     this.message = IV_REUSE_MESSAGE;
   }
@@ -99,11 +115,12 @@ function createApiError(
   status: number,
   body: VerifiablErrorBody | undefined,
   requestId: string | undefined,
+  retryAfterMs: number | undefined,
 ): VerifiablApiError {
   if (body?.code === IV_REUSED_CODE) {
-    return new VerifiablIvReuseError(status, body, requestId);
+    return new VerifiablIvReuseError(status, body, requestId, retryAfterMs);
   }
-  return new VerifiablApiError(status, body, requestId);
+  return new VerifiablApiError(status, body, requestId, retryAfterMs);
 }
 
 /**
@@ -114,11 +131,17 @@ function createApiError(
  */
 export class VerifiablAuthError extends Error {
   readonly status: number | undefined;
+  /**
+   * Wait the token endpoint asked for in `Retry-After`, in milliseconds.
+   * Undefined if absent or unusable. Does not mean a retry will succeed.
+   */
+  readonly retryAfterMs: number | undefined;
 
-  constructor(message: string, status?: number) {
+  constructor(message: string, status?: number, retryAfterMs?: number) {
     super(message);
     this.name = "VerifiablAuthError";
     this.status = status;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -399,7 +422,12 @@ export class VerifiablClient {
       retry: idempotent ? "transient" : "rateLimitOnly",
     });
     if (!response.ok) {
-      throw createApiError(response.status, parseErrorBody(response.text), response.requestId);
+      throw createApiError(
+        response.status,
+        parseErrorBody(response.text),
+        response.requestId,
+        response.retryAfterMs,
+      );
     }
     return parseResponse(parseSuccessBody(response.text, response.status));
   }
@@ -412,14 +440,19 @@ const issuerErrors: TransportErrors = {
     isAbortLike(cause)
       ? cause
       : new VerifiablAuthError("Could not reach the Verifiabl OAuth token endpoint"),
-  tokenRejected: (status) =>
-    new VerifiablAuthError(`Verifiabl OAuth token request failed with status ${status}`, status),
-  tokenMalformed: (problem, status) =>
+  tokenRejected: (status, retryAfterMs) =>
+    new VerifiablAuthError(
+      `Verifiabl OAuth token request failed with status ${status}`,
+      status,
+      retryAfterMs,
+    ),
+  tokenMalformed: (problem, status, retryAfterMs) =>
     new VerifiablAuthError(
       problem === "json"
         ? "Verifiabl OAuth token response was not valid JSON"
         : "Verifiabl OAuth token response had an unexpected shape",
       status,
+      retryAfterMs,
     ),
   timeout: () => new DOMException("The operation timed out", "TimeoutError"),
   aborted: (_reason, thrown) => abortError(thrown),

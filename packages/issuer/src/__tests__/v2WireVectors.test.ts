@@ -88,6 +88,18 @@ const inputs = {
     ],
     leaveBalances: { annual: { amount: "76.50", unit: "hours" } },
   },
+  "nz-non-taxable-allowances": {
+    schema: "nz.payslip.v2" as const,
+    periodEnd: "2026-08-31",
+    paymentDate: "2026-09-04",
+    currency: "NZD",
+    gross: "2850.00",
+    paye: "560.00",
+    net: "2365.30",
+    earnings: [{ type: "ordinary", amount: "2850.00" }],
+    nonTaxableAllowances: [{ allowanceType: "meal", amount: "30.30", ytdAmount: "90.90" }],
+    reimbursements: "45.00",
+  },
 } as const;
 
 describe("shared v2 wire vectors", () => {

@@ -1099,6 +1099,7 @@ describe("VerifiablClient retries", () => {
       name: "VerifiablApiError",
       status: 429,
       code: "RATE_LIMITED",
+      retryAfterMs: 60_000,
     });
     expect(fetch).toHaveBeenCalledTimes(1);
   });
@@ -1798,13 +1799,14 @@ describe("VerifiablClient with OAuth client credentials", () => {
 
   it("throws VerifiablAuthError when the token endpoint fails", async () => {
     const fetch = oauthFetch({
-      token: () => new Response("denied", { status: 403 }),
+      token: () => new Response("denied", { status: 403, headers: { "retry-after": "60" } }),
     });
     const client = new VerifiablClient({ auth: OAUTH, fetch });
 
     await expect(client.registerNonPii(REQUEST)).rejects.toMatchObject({
       name: "VerifiablAuthError",
       status: 403,
+      retryAfterMs: 60_000,
     });
   });
 
