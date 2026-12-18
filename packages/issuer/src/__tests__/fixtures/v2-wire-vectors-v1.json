@@ -77,6 +77,23 @@
         ],
         "leave_balances": { "annual": { "amount": "76.50", "unit": "hours" } }
       }
+    },
+    {
+      "id": "nz-non-taxable-allowances",
+      "schema": "nz.payslip.v2",
+      "payslip_non_pii": {
+        "period_end": "2026-08-31",
+        "payment_date": "2026-09-04",
+        "currency": "NZD",
+        "gross": "2850.00",
+        "paye": "560.00",
+        "net": "2365.30",
+        "earnings": [{ "type": "ordinary", "amount": "2850.00" }],
+        "non_taxable_allowances": [
+          { "allowance_type": "meal", "amount": "30.30", "ytd_amount": "90.90" }
+        ],
+        "reimbursements": "45.00"
+      }
     }
   ]
 }

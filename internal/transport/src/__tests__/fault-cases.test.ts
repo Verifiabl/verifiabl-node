@@ -35,6 +35,7 @@ interface Expectation {
   status?: number;
   error?: "network" | "auth" | "timeout" | "malformedBody";
   errorStatus?: number;
+  retryAfterMs?: number | null;
   apiRequests?: number;
   tokenRequests?: number;
   delays?: number;
@@ -74,18 +75,25 @@ type ErrorKind = NonNullable<Expectation["error"]>;
 class CaseError extends Error {
   readonly kind: ErrorKind;
   readonly status: number | undefined;
+  readonly retryAfterMs: number | undefined;
 
-  constructor(kind: ErrorKind, status?: number, options?: ErrorOptions) {
+  constructor(
+    kind: ErrorKind,
+    status?: number,
+    options?: ErrorOptions & { retryAfterMs?: number | undefined },
+  ) {
     super(`${kind}${status === undefined ? "" : ` ${status}`}`, options);
     this.kind = kind;
     this.status = status;
+    this.retryAfterMs = options?.retryAfterMs;
   }
 }
 
 const errors: TransportErrors = {
   tokenUnreachable: (cause) => new CaseError("auth", undefined, { cause }),
-  tokenRejected: (status) => new CaseError("auth", status),
-  tokenMalformed: (_problem, status) => new CaseError("auth", status),
+  tokenRejected: (status, retryAfterMs) => new CaseError("auth", status, { retryAfterMs }),
+  tokenMalformed: (_problem, status, retryAfterMs) =>
+    new CaseError("auth", status, { retryAfterMs }),
   timeout: () => new CaseError("timeout"),
   aborted: (reason) => new CaseError("network", undefined, { cause: reason }),
   network: (cause) => new CaseError("network", undefined, { cause }),
@@ -250,6 +258,14 @@ function expectOutcome(outcome: Outcome, expected: Expectation): void {
   }
 }
 
+function expectRetryAfter(outcome: Outcome, expected: Expectation): void {
+  if (expected.retryAfterMs === undefined) {
+    return;
+  }
+  const source = "error" in outcome ? outcome.error : outcome.response;
+  expect(source).toMatchObject({ retryAfterMs: expected.retryAfterMs ?? undefined });
+}
+
 function errorText(error: unknown): string {
   const parts = [inspect(error, { depth: Number.POSITIVE_INFINITY })];
   let current: unknown = error;
@@ -304,6 +320,7 @@ async function checkCallCase(faultCase: FaultCase): Promise<void> {
   const expected = faultCase.expect;
 
   expectOutcome(result.outcome, expected);
+  expectRetryAfter(result.outcome, expected);
   expectCounts(result, expected);
   if (expected.sameIdempotencyKey === true) {
     const key = faultCase.idempotencyKey ?? fixture.defaults.idempotencyKey;

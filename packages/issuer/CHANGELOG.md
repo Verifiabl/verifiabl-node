@@ -6,6 +6,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-17
+
+### Added
+
+- `nz.payslip.v2` payslips take `nonTaxableAllowances`, for allowances that
+  are not taxable and are not reimbursing payments. They are not part of
+  `gross`.
+- `VerifiablApiError` and `VerifiablAuthError` have `retryAfterMs`, the delay
+  that the server asked for in `Retry-After`.
+
 ### Changed
 
 - An AU `usi` is checked for shape only. A 14-digit `usi` whose leading 11

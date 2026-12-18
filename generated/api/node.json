@@ -1337,6 +1337,19 @@
 										"type": "intrinsic",
 										"name": "string"
 									}
+								},
+								{
+									"id": 1470,
+									"name": "retryAfterMs",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {
+										"isOptional": true
+									},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
 								}
 							],
 							"type": {
@@ -1608,6 +1621,44 @@
 							{
 								"type": "intrinsic",
 								"name": "string"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
+					}
+				},
+				{
+					"id": 1471,
+					"name": "retryAfterMs",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Wait the server asked for in "
+							},
+							{
+								"kind": "code",
+								"text": "`Retry-After`"
+							},
+							{
+								"kind": "text",
+								"text": ", in milliseconds. Undefined if\nabsent or unusable. Does not mean the request is safe to retry."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "number"
 							},
 							{
 								"type": "intrinsic",
@@ -1977,6 +2028,7 @@
 						43,
 						42,
 						41,
+						1471,
 						44,
 						30,
 						16
@@ -2070,6 +2122,19 @@
 										"type": "intrinsic",
 										"name": "number"
 									}
+								},
+								{
+									"id": 1472,
+									"name": "retryAfterMs",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {
+										"isOptional": true
+									},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
 								}
 							],
 							"type": {
@@ -2149,6 +2214,44 @@
 						"type": "reference",
 						"target": -1,
 						"name": "Error.name"
+					}
+				},
+				{
+					"id": 1473,
+					"name": "retryAfterMs",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Wait the token endpoint asked for in "
+							},
+							{
+								"kind": "code",
+								"text": "`Retry-After`"
+							},
+							{
+								"kind": "text",
+								"text": ", in milliseconds.\nUndefined if absent or unusable. Does not mean a retry will succeed."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "number"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
 					}
 				},
 				{
@@ -2518,6 +2621,7 @@
 						68,
 						66,
 						65,
+						1473,
 						67,
 						64,
 						59
@@ -4329,6 +4433,19 @@
 										"type": "intrinsic",
 										"name": "string"
 									}
+								},
+								{
+									"id": 1474,
+									"name": "retryAfterMs",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {
+										"isOptional": true
+									},
+									"type": {
+										"type": "intrinsic",
+										"name": "number"
+									}
 								}
 							],
 							"type": {
@@ -4622,6 +4739,50 @@
 						"type": "reference",
 						"target": 41,
 						"name": "VerifiablApiError.requestId"
+					}
+				},
+				{
+					"id": 1475,
+					"name": "retryAfterMs",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isReadonly": true,
+						"isInherited": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Wait the server asked for in "
+							},
+							{
+								"kind": "code",
+								"text": "`Retry-After`"
+							},
+							{
+								"kind": "text",
+								"text": ", in milliseconds. Undefined if\nabsent or unusable. Does not mean the request is safe to retry."
+							}
+						]
+					},
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "number"
+							},
+							{
+								"type": "intrinsic",
+								"name": "undefined"
+							}
+						]
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": 1471,
+						"name": "VerifiablApiError.retryAfterMs"
 					}
 				},
 				{
@@ -4991,6 +5152,7 @@
 						428,
 						427,
 						426,
+						1475,
 						429,
 						415,
 						401
@@ -10716,7 +10878,7 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 1060,
+							"id": 1061,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
@@ -10733,14 +10895,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 1457,
+											"id": 1460,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1458,
+													"id": 1468,
 													"name": "amount",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10781,7 +10943,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														1458,
+														1468,
 														1459
 													]
 												}
@@ -10801,14 +10963,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 1061,
+											"id": 1427,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1447,
+													"id": 1450,
 													"name": "amount",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10849,7 +11011,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														1447,
+														1450,
 														1448
 													]
 												}
@@ -10869,14 +11031,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 1427,
+											"id": 1428,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1450,
+													"id": 1452,
 													"name": "amount",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10917,7 +11079,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														1450,
+														1452,
 														1451
 													]
 												}
@@ -10937,14 +11099,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 1428,
+											"id": 1454,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1452,
+													"id": 1455,
 													"name": "amount",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10985,7 +11147,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														1452,
+														1455,
 														1453
 													]
 												}
@@ -11005,14 +11167,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 1454,
+											"id": 1457,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1455,
+													"id": 1458,
 													"name": "amount",
 													"variant": "declaration",
 													"kind": 1024,
@@ -11053,7 +11215,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														1455,
+														1458,
 														1456
 													]
 												}
@@ -11102,6 +11264,139 @@
 						"type": "reference",
 						"target": -1,
 						"name": "z.input.net",
+						"package": "@verifiabl/issuer"
+					}
+				},
+				{
+					"id": 1465,
+					"name": "nonTaxableAllowances",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"type": {
+						"type": "array",
+						"elementType": {
+							"type": "reflection",
+							"declaration": {
+								"id": 1060,
+								"name": "__type",
+								"variant": "declaration",
+								"kind": 65536,
+								"flags": {},
+								"children": [
+									{
+										"id": 1466,
+										"name": "allowanceType",
+										"variant": "declaration",
+										"kind": 1024,
+										"flags": {},
+										"type": {
+											"type": "union",
+											"types": [
+												{
+													"type": "literal",
+													"value": "travel"
+												},
+												{
+													"type": "literal",
+													"value": "tools"
+												},
+												{
+													"type": "literal",
+													"value": "other"
+												},
+												{
+													"type": "literal",
+													"value": "uniform"
+												},
+												{
+													"type": "literal",
+													"value": "shift"
+												},
+												{
+													"type": "literal",
+													"value": "meal"
+												},
+												{
+													"type": "literal",
+													"value": "accommodation"
+												},
+												{
+													"type": "literal",
+													"value": "vehicle"
+												},
+												{
+													"type": "literal",
+													"value": "phone"
+												},
+												{
+													"type": "literal",
+													"value": "on_call"
+												},
+												{
+													"type": "literal",
+													"value": "first_aid"
+												},
+												{
+													"type": "literal",
+													"value": "higher_duties"
+												},
+												{
+													"type": "literal",
+													"value": "qualification"
+												}
+											]
+										},
+										"defaultValue": "..."
+									},
+									{
+										"id": 1447,
+										"name": "amount",
+										"variant": "declaration",
+										"kind": 1024,
+										"flags": {},
+										"type": {
+											"type": "intrinsic",
+											"name": "string"
+										},
+										"defaultValue": "payslipDecimalSchema"
+									},
+									{
+										"id": 1467,
+										"name": "ytdAmount",
+										"variant": "declaration",
+										"kind": 1024,
+										"flags": {
+											"isOptional": true
+										},
+										"type": {
+											"type": "intrinsic",
+											"name": "string"
+										},
+										"defaultValue": "..."
+									}
+								],
+								"groups": [
+									{
+										"title": "Properties",
+										"children": [
+											1466,
+											1447,
+											1467
+										]
+									}
+								]
+							}
+						}
+					},
+					"defaultValue": "...",
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "z.input.nonTaxableAllowances",
 						"package": "@verifiabl/issuer"
 					}
 				},
@@ -11387,7 +11682,7 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 1460,
+							"id": 1461,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
@@ -11579,6 +11874,7 @@
 						788,
 						1445,
 						741,
+						1465,
 						746,
 						740,
 						738,
@@ -17880,7 +18176,7 @@
 							"type": {
 								"type": "reflection",
 								"declaration": {
-									"id": 1461,
+									"id": 1462,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
@@ -17925,7 +18221,7 @@
 											"type": {
 												"type": "reflection",
 												"declaration": {
-													"id": 1462,
+													"id": 1463,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
@@ -18175,7 +18471,7 @@
 							"type": {
 								"type": "reflection",
 								"declaration": {
-									"id": 1463,
+									"id": 1464,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
@@ -18220,7 +18516,7 @@
 											"type": {
 												"type": "reflection",
 												"declaration": {
-													"id": 1464,
+													"id": 1469,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
@@ -22338,6 +22634,61 @@
 			"packageName": "zod",
 			"packagePath": "v4/core/util.d.cts",
 			"qualifiedName": "__type"
+		},
+		"1465": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/payslipV2.ts",
+			"qualifiedName": "nonTaxableAllowances"
+		},
+		"1466": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/payslipV2.ts",
+			"qualifiedName": "allowanceType"
+		},
+		"1467": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/payslipV2.ts",
+			"qualifiedName": "ytdAmount"
+		},
+		"1468": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/payslipV2.ts",
+			"qualifiedName": "amount"
+		},
+		"1469": {
+			"packageName": "zod",
+			"packagePath": "v4/core/util.d.cts",
+			"qualifiedName": "__type"
+		},
+		"1470": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "retryAfterMs"
+		},
+		"1471": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "VerifiablApiError.retryAfterMs"
+		},
+		"1472": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "retryAfterMs"
+		},
+		"1473": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "VerifiablAuthError.retryAfterMs"
+		},
+		"1474": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "retryAfterMs"
+		},
+		"1475": {
+			"packageName": "@verifiabl/issuer",
+			"packagePath": "src/client.ts",
+			"qualifiedName": "VerifiablApiError.retryAfterMs"
 		}
 	},
 	"files": {

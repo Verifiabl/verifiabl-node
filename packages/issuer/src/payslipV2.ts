@@ -606,6 +606,18 @@ const newZealandPayslipV2Fields = z
           .strict(),
       )
       .optional(),
+    // Tax-free allowances that do not repay an expense. Not part of gross, which is taxable.
+    nonTaxableAllowances: z
+      .array(
+        z
+          .object({
+            allowanceType: z.enum(newZealandAllowanceTypes),
+            amount: payslipDecimalSchema,
+            ytdAmount: payslipDecimalSchema.optional(),
+          })
+          .strict(),
+      )
+      .optional(),
     reimbursements: payslipDecimalSchema.optional(),
     leaveBalances: z
       .object({
@@ -812,6 +824,15 @@ export function newZealandPayslipV2ToWire(
       : {
           deductions: data.deductions.map((line) => ({
             type: line.type,
+            amount: line.amount,
+            ...defined({ ytd_amount: line.ytdAmount }),
+          })),
+        }),
+    ...(data.nonTaxableAllowances === undefined
+      ? {}
+      : {
+          non_taxable_allowances: data.nonTaxableAllowances.map((line) => ({
+            allowance_type: line.allowanceType,
             amount: line.amount,
             ...defined({ ytd_amount: line.ytdAmount }),
           })),

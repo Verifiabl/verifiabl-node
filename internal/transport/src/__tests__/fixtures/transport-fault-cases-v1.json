@@ -1,6 +1,6 @@
 {
   "format": "verifiabl-transport-fault-cases-v1",
-  "description": "Token, retry and deadline behaviour every SDK transport must share. Each runner answers the token endpoint and API with the listed steps and checks the expectation. After the token steps run out, the token endpoint issues token-1, token-2 and so on. After the API steps run out, the last API step repeats. Outcome \"unauthorized\" means the call ends with the API's 401, as the transport reports it: a response or its auth error. tokenAgeSeconds: how old the token is when the API answers.",
+  "description": "Token, retry and deadline behaviour every SDK transport must share. Each runner answers the token endpoint and API with the listed steps and checks the expectation. After the token steps run out, the token endpoint issues token-1, token-2 and so on. After the API steps run out, the last API step repeats. Outcome \"unauthorized\" means the call ends with the API's 401, as the transport reports it: a response or its auth error. tokenAgeSeconds: how old the token is when the API answers. retryAfterMs: the wait the final response or auth error reports, or null when it must report none.",
   "defaults": {
     "maxRetries": 2,
     "timeoutMs": 30000,
@@ -237,7 +237,26 @@
         "outcome": "response",
         "status": 429,
         "apiRequests": 1,
-        "delays": 0
+        "delays": 0,
+        "retryAfterMs": 60000
+      }
+    },
+    {
+      "name": "invalid-retry-after-is-not-reported",
+      "maxRetries": 0,
+      "api": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "soon"
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "response",
+        "status": 429,
+        "apiRequests": 1,
+        "retryAfterMs": null
       }
     },
     {
@@ -313,7 +332,8 @@
         "errorStatus": 503,
         "tokenRequests": 1,
         "apiRequests": 0,
-        "delays": 0
+        "delays": 0,
+        "retryAfterMs": 60000
       }
     },
     {
@@ -359,6 +379,25 @@
         "errorStatus": 403,
         "tokenRequests": 1,
         "apiRequests": 0
+      }
+    },
+    {
+      "name": "token-retry-after-is-reported-without-a-retry",
+      "token": [
+        {
+          "status": 403,
+          "headers": {
+            "retry-after": "60"
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "error",
+        "error": "auth",
+        "errorStatus": 403,
+        "tokenRequests": 1,
+        "apiRequests": 0,
+        "retryAfterMs": 60000
       }
     },
     {
