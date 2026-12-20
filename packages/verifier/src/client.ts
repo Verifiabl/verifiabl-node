@@ -28,9 +28,8 @@ export interface VerifierAuth {
   /** OAuth client secret. Keep it out of logs and source control. */
   clientSecret: string;
   /**
-   * Token endpoint override for local development. Must be a Verifiabl auth
-   * host over https, or localhost. Leave unset to use the environment's
-   * endpoint.
+   * Token endpoint override. Must be a Verifiabl auth host over
+   * https, or localhost. Leave unset to use the environment's endpoint.
    */
   tokenUrl?: string | undefined;
 }

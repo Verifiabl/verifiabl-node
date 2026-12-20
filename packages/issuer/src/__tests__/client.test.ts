@@ -854,9 +854,11 @@ describe("VerifiablClient requests", () => {
     const fetch = mockFetch(201, { verifiabl_reference: VERIFIABL_REF });
     const client = testClient({
       fetch,
+      // oxlint-disable-next-line typescript/no-misused-promises -- callers can pass async hooks, which this tests.
       onRequest: async () => {
         throw new Error("hook failed");
       },
+      // oxlint-disable-next-line typescript/no-misused-promises -- as for onRequest.
       onResponse: async () => {
         throw new Error("hook failed");
       },

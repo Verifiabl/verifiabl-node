@@ -5,7 +5,6 @@ const MODULE_FILE = new URL("../verifiabl-extract.wasm", import.meta.url);
 
 let compiling: Promise<WebAssembly.Module> | undefined;
 
-/** The compiled extraction module, compiled once for the process. */
 export function extractionModule(): Promise<WebAssembly.Module> {
   compiling ??= readFile(MODULE_FILE)
     // Off the main thread, so a first read does not block the event loop.
@@ -40,7 +39,6 @@ export async function loadExtractionModule(options: LoadOptions = {}): Promise<v
   await untilAborted(extractionModule(), signal);
 }
 
-/** Wait for `work`, or reject with the signal's reason as soon as it aborts. */
 export async function untilAborted<T>(
   work: Promise<T>,
   signal: AbortSignal | undefined,

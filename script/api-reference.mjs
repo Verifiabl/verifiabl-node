@@ -36,7 +36,12 @@ const catalogues = [
   {
     package: "verifier",
     output: join(root, "generated", "api", "node-verifier.json"),
-    required: ["VerifierClient", "VerificationRequest", "PayloadExtractionError", "isVerifiablShaped"],
+    required: [
+      "VerifierClient",
+      "VerificationRequest",
+      "PayloadExtractionError",
+      "isVerifiablShaped",
+    ],
     nonPublic: [
       "ApiTransport",
       "transportOf",
@@ -109,7 +114,11 @@ function stabilizeReflectionIds(reference, output) {
     if (value === null || typeof value !== "object") return;
 
     for (const [key, nested] of Object.entries(value)) {
-      if ((key === "id" || key === "target") && Number.isInteger(nested) && remappedIds.has(nested)) {
+      if (
+        (key === "id" || key === "target") &&
+        Number.isInteger(nested) &&
+        remappedIds.has(nested)
+      ) {
         value[key] = remappedIds.get(nested);
       } else if (key === "children" && Array.isArray(nested) && nested.every(Number.isInteger)) {
         value[key] = nested.map((id) => remappedIds.get(id) ?? id);
@@ -121,7 +130,10 @@ function stabilizeReflectionIds(reference, output) {
 
   remapReferences(reference);
   reference.symbolIdMap = Object.fromEntries(
-    Object.entries(reference.symbolIdMap ?? {}).map(([id, symbol]) => [remappedIds.get(Number(id)), symbol]),
+    Object.entries(reference.symbolIdMap ?? {}).map(([id, symbol]) => [
+      remappedIds.get(Number(id)),
+      symbol,
+    ]),
   );
   return reference;
 }
@@ -139,7 +151,10 @@ function generate(catalogue, destination) {
     "--json",
     destination,
   ]);
-  const reference = stabilizeReflectionIds(JSON.parse(readFileSync(destination, "utf8")), catalogue.output);
+  const reference = stabilizeReflectionIds(
+    JSON.parse(readFileSync(destination, "utf8")),
+    catalogue.output,
+  );
   const names = (reference.children ?? []).map(({ name }) => name);
 
   const missing = catalogue.required.filter((name) => !names.includes(name));
@@ -149,7 +164,9 @@ function generate(catalogue, destination) {
 
   const nonPublic = catalogue.nonPublic.filter((name) => names.includes(name));
   if (nonPublic.length > 0) {
-    throw new Error(`Generated ${reference.name} API reference exposes non-public APIs: ${nonPublic.join(", ")}`);
+    throw new Error(
+      `Generated ${reference.name} API reference exposes non-public APIs: ${nonPublic.join(", ")}`,
+    );
   }
 
   writeFileSync(destination, `${JSON.stringify(reference, null, "\t")}\n`);

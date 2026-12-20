@@ -16,8 +16,5 @@ overrides:
 patchedDependencies:
   typedoc@0.28.20: patches/typedoc@0.28.20.patch
 
-auditConfig:
-  ignoreGhsas:
-    # picomatch ReDoS with no patched release; only dev tooling reaches it, on our own globs.
-    # Remove when picomatch ships a fix or the advisory is withdrawn; review by 2026-12-18.
-    - GHSA-fc5q-39xc-vjpf
+# Two days, in minutes.
+minimumReleaseAge: 2880

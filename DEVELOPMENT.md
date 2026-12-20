@@ -16,14 +16,10 @@ Repository CI packs every package with `node script/pack.mjs package`. `node scr
 
 ## Extraction package contract
 
-`@verifiabl/verifier-extraction` reads a document and gives one payload to `Verifier.verify`. It works with any `Verifier`, including fakes and decorators. It obeys these rules:
+`@verifiabl/verifier-extraction` reads a document and gives one payload to `Verifier.verify`. It works with any `Verifier`, including fakes and decorators. Its README is the contract for [payload selection](packages/verifier-extraction/README.md#verify-a-pdf), [retries](packages/verifier-extraction/README.md#retries), [errors](packages/verifier-extraction/README.md#errors), [limits and time](packages/verifier-extraction/README.md#limits-and-time) and the [sandbox](packages/verifier-extraction/README.md#sandbox). These rules also apply:
 
-- **Failures.** `verifyPdf` and `verifyImage` throw `PayloadExtractionError` for a document with no single readable payload, never `VerifierRejectedError`: only Verifiabl decides that a payload could not be verified. The read functions return an empty result for a readable document with no payload, and throw only for ambiguous, unreadable or over-limit input. Verification failures pass through without change.
-- **Retries.** Each verify call takes an optional `idempotencyKey`, so a caller can retry with the `idempotencyKey` of a failure, not start a new verification that is charged.
-- **One verification for each document.** When a document has a payload in its metadata and in a QR code, the package verifies the metadata payload. It reads the QR code only when there is no metadata payload.
+- **Failures.** A document with no single readable payload never throws `VerifierRejectedError`: only Verifiabl decides that a payload could not be verified.
 - **Results.** Results wrap `VerificationResult` with the payload that the package read.
-- **Bounds.** Input size, decoding work and time have limits separate from the client's `timeoutMs`. Each read has a time budget, 30 seconds by default, and at most one read for each CPU runs at a time in each thread, shared by the ESM and CommonJS bundles. The package obeys `AbortSignal`.
-- **Isolation.** The package decodes and renders documents only in its WebAssembly sandbox, which has no access to files, the network or the host process. Each read gets a new instance on its own worker thread, which is terminated at the time budget.
 - **Privacy.** Payload text and document images never occur in messages, logs, `toString()` or `util.inspect`.
 
 Verifier-specific mapping runs after extraction and verification, in the application.

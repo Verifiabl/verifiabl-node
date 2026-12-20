@@ -85,7 +85,6 @@ export class PdfPayloads {
   }
 }
 
-/** The metadata payload, or the QR code when there is none. */
 function payloadOf(payloads: PdfPayloads): string | undefined {
   return payloads.metadata ?? payloads.qrCode;
 }
@@ -113,7 +112,7 @@ export class PdfVerificationResult {
 
   /** The reference and schema only, so the result is safe to log. */
   toString(): string {
-    return `PdfVerificationResult { ${this.verification} }`;
+    return `PdfVerificationResult { ${String(this.verification)} }`;
   }
 
   [inspectSymbol](): string {

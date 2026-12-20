@@ -6,6 +6,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0-rc.2] - 2026-12-21
+
+### Changed
+
+- `@verifiabl/verifier-extraction` ships
+  [extraction module v0.1.1](https://github.com/Verifiabl/verifiabl-extraction/releases/tag/v0.1.1).
+  It is rebuilt on updated dependencies; extraction behaves the same.
+- `auth.tokenUrl` also accepts `token.verifiabl.io`,
+  `token.sandbox.verifiabl.io` and `token.staging.verifiabl.io`. The default
+  token URL is unchanged.
+
 ## [0.1.0-rc.1] - 2026-12-10
 
 ### Added

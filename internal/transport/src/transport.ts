@@ -188,7 +188,6 @@ export class ApiTransport {
   tokenRequestLimitMs = TOKEN_REQUEST_LIMIT_MS;
   readonly #settings: TransportSettings;
   #tokenCache: CachedToken | undefined;
-  /** The token request concurrent calls share. It runs to its own limit, not a call's deadline. */
   #tokenInFlight: Promise<CachedToken> | undefined;
 
   constructor(settings: TransportSettings) {

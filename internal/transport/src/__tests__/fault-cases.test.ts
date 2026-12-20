@@ -71,7 +71,6 @@ const fixture = JSON.parse(
 
 type ErrorKind = NonNullable<Expectation["error"]>;
 
-/** An error that records which outcome built it, so a case can check its kind. */
 class CaseError extends Error {
   readonly kind: ErrorKind;
   readonly status: number | undefined;

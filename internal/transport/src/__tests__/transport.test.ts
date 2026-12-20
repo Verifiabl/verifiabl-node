@@ -503,9 +503,10 @@ describe("helpers", () => {
     expect(() => tokenEndpoint("https://evil.example/oauth/token")).toThrow("Verifiabl auth host");
   });
 
-  it("accepts the staging auth host and .localhost names, but not lookalikes", () => {
+  it("accepts the staging auth hosts and .localhost names, but not lookalikes", () => {
     for (const url of [
       "https://auth.staging.verifiabl.io/oauth/token",
+      "https://token.staging.verifiabl.io/oauth/token",
       "https://auth.agent1.vf.localhost/oauth/token",
       "http://auth.localhost/oauth/token",
     ]) {
@@ -517,6 +518,7 @@ describe("helpers", () => {
     for (const url of [
       "http://auth.staging.verifiabl.io/oauth/token",
       "https://auth.staging.verifiabl.io.example/oauth/token",
+      "https://token.staging.verifiabl.io.example/oauth/token",
       "https://localhost.example/oauth/token",
       "https://evillocalhost/oauth/token",
     ]) {

@@ -158,7 +158,7 @@ describe("PNG scannability", () => {
     census(x0, x1, y0 + skip, y1 - skip);
     census(x1 - skip, x1, y0 + skip, y1);
 
-    expect([...seen].sort()).toEqual([0x000000ff, 0xffffffff].sort());
+    expect(seen).toEqual(new Set([0x000000ff, 0xffffffff]));
   });
 
   it.each([...SUPPORTED_HORIZONTAL_PNG_PIXEL_WIDTHS])(
@@ -189,7 +189,7 @@ describe("PNG scannability", () => {
         seen.add(img.data.readUInt32BE((y * img.width + x) * 4));
       }
     }
-    expect([...seen].sort()).toEqual([0x000000ff, 0xffffffff].sort());
+    expect(seen).toEqual(new Set([0x000000ff, 0xffffffff]));
 
     // The gap is white across the full height, and the tint before the frame
     // text is a uniform, opaque light colour, so together they are the QR's

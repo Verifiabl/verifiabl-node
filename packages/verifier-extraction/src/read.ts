@@ -69,7 +69,6 @@ export function validReadOptions(options: unknown): ValidReadOptions {
   return { timeoutMs, signal: validSignal(signal) };
 }
 
-/** The module and the time budget a read runs within. */
 export interface Budget {
   module: WebAssembly.Module;
   deadline: AbortSignal;
@@ -105,10 +104,7 @@ export async function withinBudget<T>(
   }
 }
 
-/**
- * Run `work` once a slot is free, at most one read for each CPU at a time.
- * The slot covers reading a stream too, so reads that wait hold no file bytes.
- */
+/** The slot covers reading a stream too, so reads that wait hold no file bytes. */
 async function inReadSlot<T>(budget: Budget, work: (budget: Budget) => Promise<T>): Promise<T> {
   const { deadline, signal } = budget;
   const waitUntil = signal === undefined ? deadline : AbortSignal.any([signal, deadline]);
@@ -121,7 +117,7 @@ async function inReadSlot<T>(budget: Budget, work: (budget: Budget) => Promise<T
   }
 }
 
-/** Read `input` in the sandbox. Call it within {@link withinBudget}. */
+/** Call it within {@link withinBudget}. */
 export async function runRead(
   input: ReadInput,
   subject: Subject,
@@ -138,7 +134,6 @@ export async function runRead(
   throw failureFor(outcome.status, subject);
 }
 
-/** What a read that ended with `status` throws. */
 export function failureFor(status: string, subject: Subject): PayloadExtractionError {
   switch (status) {
     case "fileTooLarge":
@@ -189,7 +184,6 @@ function timedOut(subject: Subject, timeoutMs: number): PayloadExtractionError {
   );
 }
 
-/** Throw unless `source` is bytes or a stream the package reads. */
 export function assertSource(source: unknown, name: string): asserts source is DocumentSource {
   if (
     source instanceof Uint8Array ||
@@ -201,10 +195,7 @@ export function assertSource(source: unknown, name: string): asserts source is D
   throw new TypeError(`${name} must be a Uint8Array, a Node Readable or a web ReadableStream`);
 }
 
-/**
- * Read the file `source` and extract from it within the time budget. The read
- * takes charge of a stream at once, before it waits for the module to compile.
- */
+/** The read takes charge of a stream at once, before it waits for the module to compile. */
 export async function readDocument(
   source: DocumentSource,
   kind: FileKind,
@@ -222,7 +213,6 @@ export async function readDocument(
   }
 }
 
-/** A file the read has taken charge of. */
 class DocumentFile {
   readonly #source: DocumentSource;
   readonly #subject: Subject;
@@ -344,7 +334,6 @@ function yieldToTimers(): Promise<void> {
   return nextMacrotask();
 }
 
-/** A stream's chunks, up to the file limit. */
 class FileBytes {
   readonly #subject: Subject;
   readonly #chunks: Uint8Array[] = [];

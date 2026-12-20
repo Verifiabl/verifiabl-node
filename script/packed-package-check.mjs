@@ -5,14 +5,16 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 
 const artifactDirectory = resolve(process.argv[2] ?? "package");
 const issuerTarball = tarball("verifiabl-issuer", "@verifiabl/issuer");
 const verifierTarball = tarball("verifiabl-verifier", "@verifiabl/verifier");
-const extractionTarball = tarball("verifiabl-verifier-extraction", "@verifiabl/verifier-extraction");
+const extractionTarball = tarball(
+  "verifiabl-verifier-extraction",
+  "@verifiabl/verifier-extraction",
+);
 // The extraction module's fixtures, copied into the package's source; see its fixtures/ folder.
 const extractionFixtures = fileURLToPath(
   new URL("../packages/verifier-extraction/fixtures/extraction/", import.meta.url),
@@ -22,10 +24,15 @@ const verifierSupported = Number(process.versions.node.split(".")[0]) >= 22;
 
 function tarball(prefix, packageName) {
   const names = readdirSync(artifactDirectory).filter(
-    (name) => name.startsWith(`${prefix}-`) && /^-\d/.test(name.slice(prefix.length)) && name.endsWith(".tgz"),
+    (name) =>
+      name.startsWith(`${prefix}-`) &&
+      /^-\d/.test(name.slice(prefix.length)) &&
+      name.endsWith(".tgz"),
   );
   if (names.length !== 1) {
-    throw new Error(`Expected one ${packageName} tarball in ${artifactDirectory}, found ${names.length}`);
+    throw new Error(
+      `Expected one ${packageName} tarball in ${artifactDirectory}, found ${names.length}`,
+    );
   }
   return join(artifactDirectory, names[0]);
 }
@@ -69,10 +76,13 @@ try {
   run(process.execPath, ["dist/app.js", "offline"], example);
   const [runDirectory] = readdirSync(join(example, "output"));
   assert.ok(runDirectory, "Offline example must produce a run directory");
-  const manifest = (group, id) => JSON.parse(readFileSync(
-    join(example, "output", runDirectory, group, id, "manifest.json"), "utf8"));
+  const manifest = (group, id) =>
+    JSON.parse(
+      readFileSync(join(example, "output", runDirectory, group, id, "manifest.json"), "utf8"),
+    );
   const { AUSTRALIAN_PAYSLIP, NEW_ZEALAND_PAYSLIP } = await import(
-    pathToFileURL(join(example, "dist", "prepared-v2.js")).href);
+    pathToFileURL(join(example, "dist", "prepared-v2.js")).href
+  );
   for (const [id, schema, expected] of [
     ["PAY-1001", "au.payslip.v2", AUSTRALIAN_PAYSLIP],
     ["PAY-1002", "nz.payslip.v2", NEW_ZEALAND_PAYSLIP],
@@ -80,17 +90,27 @@ try {
     const record = manifest("batch", id);
     const request = record.registrationRequest;
     assert.equal(record.verifiablReference, request.verifiablReference);
-    assert.equal(readFileSync(
-      join(example, "output", runDirectory, "batch", id, "xmp-payload.txt"), "utf8",
-    ).startsWith(`2|${record.verifiablReference}|`), true);
+    assert.equal(
+      readFileSync(
+        join(example, "output", runDirectory, "batch", id, "xmp-payload.txt"),
+        "utf8",
+      ).startsWith(`2|${record.verifiablReference}|`),
+      true,
+    );
     assert.ok(!JSON.stringify(record).includes("Eden Fonua"));
     assert.equal(request.schema, schema);
     assert.deepEqual(request.payslipNonPii, expected);
   }
   const single = manifest("single", "PAY-1001").registrationRequest;
   assert.equal(single.schema, "au.payslip.v2");
-  assert.deepEqual(single.payslipNonPii, manifest("batch", "PAY-1001").registrationRequest.payslipNonPii);
-  assert.notEqual(single.encryptionMetadata.iv, manifest("batch", "PAY-1001").registrationRequest.encryptionMetadata.iv);
+  assert.deepEqual(
+    single.payslipNonPii,
+    manifest("batch", "PAY-1001").registrationRequest.payslipNonPii,
+  );
+  assert.notEqual(
+    single.encryptionMetadata.iv,
+    manifest("batch", "PAY-1001").registrationRequest.encryptionMetadata.iv,
+  );
 
   if (verifierSupported) {
     checkVerifier(consumer);
@@ -110,7 +130,10 @@ function assertTransportBundled(directory, packageName) {
   assert.equal(manifest.dependencies?.["@verifiabl/internal-transport"], undefined);
   for (const file of readdirSync(join(packageDirectory, "dist"))) {
     const text = readFileSync(join(packageDirectory, "dist", file), "utf8");
-    assert.ok(!text.includes("@verifiabl/internal-transport"), `${packageName} dist/${file} imports the internal transport`);
+    assert.ok(
+      !text.includes("@verifiabl/internal-transport"),
+      `${packageName} dist/${file} imports the internal transport`,
+    );
   }
 }
 
@@ -158,7 +181,11 @@ function checkVerifier(directory) {
   const installed = JSON.parse(
     readFileSync(join(directory, "node_modules/@verifiabl/verifier/package.json"), "utf8"),
   );
-  assert.deepEqual(installed.dependencies ?? {}, {}, "@verifiabl/verifier has no runtime dependencies");
+  assert.deepEqual(
+    installed.dependencies ?? {},
+    {},
+    "@verifiabl/verifier has no runtime dependencies",
+  );
   writeFileSync(join(directory, "verifier-consumer.mjs"), verifierConsumer("import"));
   writeFileSync(join(directory, "verifier-consumer.cjs"), verifierConsumer("require"));
   run(process.execPath, ["verifier-consumer.mjs"], directory);
@@ -208,11 +235,16 @@ const client = new sdk.VerifierClient({ environment: "sandbox", auth: { clientId
 /** Exit codes and messages of the payload verifier example's offline paths. No request is sent. */
 function checkPayloadVerifierExample(directory) {
   const example = join(directory, "payload-verifier");
-  cpSync(new URL("../examples/verifier/payload-verifier", import.meta.url), example, { recursive: true });
+  cpSync(new URL("../examples/verifier/payload-verifier", import.meta.url), example, {
+    recursive: true,
+  });
   run("pnpm", ["install", "--frozen-lockfile", "--ignore-workspace"], example);
   run("pnpm", ["add", "--ignore-workspace", verifierTarball], example);
   run("pnpm", ["build"], example);
-  const credentials = { VERIFIABL_CLIENT_ID: "example-id", VERIFIABL_CLIENT_SECRET: "example-secret" };
+  const credentials = {
+    VERIFIABL_CLIENT_ID: "example-id",
+    VERIFIABL_CLIENT_SECRET: "example-secret",
+  };
   const runExample = (args, env) =>
     spawnSync(process.execPath, ["dist/app.js", ...args], {
       cwd: example,
@@ -236,14 +268,20 @@ function checkExtraction(directory) {
   const core = JSON.parse(
     readFileSync(join(directory, "node_modules/@verifiabl/verifier/package.json"), "utf8"),
   );
-  assert.deepEqual(manifest.dependencies ?? {}, {}, "@verifiabl/verifier-extraction has no runtime dependencies");
+  assert.deepEqual(
+    manifest.dependencies ?? {},
+    {},
+    "@verifiabl/verifier-extraction has no runtime dependencies",
+  );
   assert.deepEqual(
     manifest.peerDependencies,
     { "@verifiabl/verifier": core.version },
     "@verifiabl/verifier-extraction requires the core of its own version",
   );
   // The shipped module must be the one the extraction release published.
-  const record = JSON.parse(readFileSync(join(packageDirectory, "extraction-release.json"), "utf8"));
+  const record = JSON.parse(
+    readFileSync(join(packageDirectory, "extraction-release.json"), "utf8"),
+  );
   const sha256 = createHash("sha256")
     .update(readFileSync(join(packageDirectory, "verifiabl-extract.wasm")))
     .digest("hex");
@@ -257,7 +295,6 @@ function checkExtraction(directory) {
   checkDocumentVerifierExample(directory);
 }
 
-/** Reads the extraction module's fixtures with the packed host, and verifies through a fake verifier. */
 function extractionConsumer(loader) {
   const load =
     loader === "import"
@@ -298,14 +335,18 @@ const verifier = {
 `;
 }
 
-/** Exit codes and messages of the document verifier example's offline paths. No request is sent. */
 function checkDocumentVerifierExample(directory) {
   const example = join(directory, "document-verifier");
-  cpSync(new URL("../examples/verifier/document-verifier", import.meta.url), example, { recursive: true });
+  cpSync(new URL("../examples/verifier/document-verifier", import.meta.url), example, {
+    recursive: true,
+  });
   run("pnpm", ["install", "--frozen-lockfile", "--ignore-workspace"], example);
   run("pnpm", ["add", "--ignore-workspace", verifierTarball, extractionTarball], example);
   run("pnpm", ["build"], example);
-  const credentials = { VERIFIABL_CLIENT_ID: "example-id", VERIFIABL_CLIENT_SECRET: "example-secret" };
+  const credentials = {
+    VERIFIABL_CLIENT_ID: "example-id",
+    VERIFIABL_CLIENT_SECRET: "example-secret",
+  };
   const runExample = (args, env = {}) =>
     spawnSync(process.execPath, ["dist/app.js", ...args], {
       cwd: example,

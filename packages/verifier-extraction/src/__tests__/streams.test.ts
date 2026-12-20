@@ -97,7 +97,6 @@ async function takeAllSlots(): Promise<() => void> {
   };
 }
 
-/** Chunks from `chunks`, then the end. */
 function chunksOf(...chunks: unknown[]): () => unknown {
   let next = 0;
   return () => (next < chunks.length ? chunks[next++] : null);

@@ -31,7 +31,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check` runs Biome, typecheck, the API reference check and tests without changing files. `pnpm fix` applies Biome fixes.
+`pnpm check` runs Oxlint, oxfmt, typecheck, the API reference check and tests without changing files. `pnpm fix` applies Oxlint fixes and oxfmt.
 For code or package changes, also run `pnpm build`, `pnpm check:exports`, `node script/pack.mjs package` and `node script/packed-package-check.mjs package`.
 Report checks not run.
 

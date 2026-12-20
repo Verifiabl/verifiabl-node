@@ -7419,7 +7419,7 @@
 						"summary": [
 							{
 								"kind": "text",
-								"text": "Token endpoint override for local development. Must be a Verifiabl auth\nhost over https, or localhost. Leave unset to use the environment's\nendpoint."
+								"text": "Token endpoint override. Must be a Verifiabl auth host over\nhttps, or localhost. Leave unset to use the environment's endpoint."
 							}
 						]
 					},
