@@ -96,6 +96,7 @@ function abortMessage(reason: unknown): string {
     return "The operation was aborted";
   }
   try {
+    // oxlint-disable-next-line typescript/no-base-to-string -- the message is whatever the reason prints as.
     return String(reason);
   } catch {
     // A reason such as Object.create(null) has no string form.

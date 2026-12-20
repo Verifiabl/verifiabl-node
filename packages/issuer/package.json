@@ -44,8 +44,6 @@
   "scripts": {
     "build": "tsdown",
     "test": "vitest run --globals",
-    "lint": "biome lint .",
-    "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build && pnpm check:exports",
     "check:exports": "attw --pack ."
@@ -56,7 +54,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@biomejs/biome": "2.6.9",
     "@resvg/resvg-js": "^2.6.2",
     "@types/pngjs": "^6.0.5",
     "@types/qrcode": "^1.5.5",

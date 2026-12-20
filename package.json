@@ -8,12 +8,16 @@
     "test": "pnpm --recursive test",
     "typecheck": "pnpm --recursive typecheck",
     "check:exports": "pnpm --recursive check:exports",
-    "lint": "biome lint .",
-    "format": "biome format --write .",
-    "check": "biome ci . && pnpm typecheck && node script/api-reference.mjs --check && pnpm test",
-    "fix": "biome check --write ."
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm run lint && pnpm run format:check && pnpm typecheck && node script/api-reference.mjs --check && pnpm test",
+    "fix": "oxlint --type-aware --fix && oxfmt"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9"
+    "@types/node": "26.6.11",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009"
   }
 }

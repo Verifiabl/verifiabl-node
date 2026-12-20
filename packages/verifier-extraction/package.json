@@ -1,6 +1,6 @@
 {
   "name": "@verifiabl/verifier-extraction",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "description": "Optional add-on to @verifiabl/verifier: read the Verifiabl payload in a payslip PDF, image or pixels in a WebAssembly sandbox, and verify it.",
   "license": "MIT",
   "repository": {

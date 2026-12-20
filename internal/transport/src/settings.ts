@@ -5,6 +5,9 @@ const VERIFIABL_AUTH_HOSTS = new Set([
   "auth.verifiabl.io",
   "auth.sandbox.verifiabl.io",
   "auth.staging.verifiabl.io",
+  "token.verifiabl.io",
+  "token.sandbox.verifiabl.io",
+  "token.staging.verifiabl.io",
 ]);
 
 /** Node fires a longer timer after 1 ms, so this is the longest deadline. */

@@ -15,7 +15,6 @@ export function fixture(name: string): Buffer {
 
 export const REFERENCE = "n5waC35dPCoRtMXW5_gJqw";
 
-/** The scan link in the QR fixtures. */
 export const SCAN_LINK = (
   JSON.parse(fixture("extraction/expected.json").toString("utf8")) as Array<{
     file: string;
@@ -23,7 +22,6 @@ export const SCAN_LINK = (
   }>
 ).find(({ file }) => file === "qr.png")?.codes?.[0] as string;
 
-/** A bare payload with the same reference and ciphertext as the scan link. */
 export const BARE_PAYLOAD = `2|${REFERENCE}|${SCAN_LINK.split("#2.")[1]}`;
 
 /** The ciphertext of the payload, which no message or log may contain. */
@@ -43,7 +41,6 @@ export function verified(request: VerificationRequest): VerificationResult {
   });
 }
 
-/** A verifier that records each call and answers with `answer`. */
 export class FakeVerifier implements Verifier {
   readonly calls: Array<{ request: VerificationRequest; options: VerifyOptions | undefined }> = [];
 

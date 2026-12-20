@@ -339,6 +339,7 @@ export class VerifiablClient {
     // error result instead of costing the caller the rest of the pay run. A
     // record rejected here is never sent.
     const { records } = registerNonPiiBatchEnvelopeSchema.parse(request);
+    // oxlint-disable-next-line unicorn/no-new-array -- sparse on purpose: a hole marks a record with no result yet.
     const results = new Array<BatchRecordResult | undefined>(records.length);
     const sendable: { index: number; record: BatchRecordRequest }[] = [];
     records.forEach((record, index) => {

@@ -77,7 +77,7 @@ export class ImageVerificationResult {
 
   /** The reference and schema only, so the result is safe to log. */
   toString(): string {
-    return `ImageVerificationResult { ${this.verification} }`;
+    return `ImageVerificationResult { ${String(this.verification)} }`;
   }
 
   [inspectSymbol](): string {

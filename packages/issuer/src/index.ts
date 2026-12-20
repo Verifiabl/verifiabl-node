@@ -79,11 +79,7 @@ export {
   type SupportedHorizontalPngPixelWidth,
   type SupportedPngPixelWidth,
 } from "./qr/frame.js";
-export {
-  type BarcodePngOptions,
-  type BarcodePngResult,
-  createBarcodePng,
-} from "./qr/png.js";
+export { type BarcodePngOptions, type BarcodePngResult, createBarcodePng } from "./qr/png.js";
 export {
   type BarcodeErrorCorrectionLevel,
   type BarcodeLayout,

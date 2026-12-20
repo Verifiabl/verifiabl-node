@@ -17,7 +17,6 @@ export interface PixelShape {
   format: PixelFormat;
 }
 
-// What a read is given: a file, or pixels that the caller decoded.
 export type ReadInput =
   | { kind: FileKind; bytes: Uint8Array }
   | ({ kind: "pixels"; bytes: Uint8Array } & PixelShape);
@@ -31,9 +30,7 @@ export interface ExtractionOutcome {
 }
 
 export interface ExtractOptions {
-  // The time budget. When it aborts, the read reports "timedOut".
   deadline: AbortSignal;
-  // The caller's abort. When it aborts, the read rejects with its reason.
   signal?: AbortSignal | undefined;
 }
 
@@ -47,8 +44,7 @@ const WORKER = new URL(
   import.meta.url,
 );
 
-// The status of an input over its size limit. Pixels over maxPixelBytes are
-// more than maxPixels pixels in every format.
+// Pixels over maxPixelBytes are more than maxPixels pixels in every format.
 function refusal(input: ReadInput): string | undefined {
   if (input.kind === "pixels") {
     return input.bytes.length > MAX_PIXEL_BYTES ? "tooManyPixels" : undefined;

@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/pnpm-lock.yaml",
+    "**/*.md",
+    ".github",
+    "generated",
+    "patches",
+    "**/fixtures",
+    "**/generated",
+    "**/*.generated.ts",
+    "packages/verifier-extraction/extraction-release.json"
+  ]
+}

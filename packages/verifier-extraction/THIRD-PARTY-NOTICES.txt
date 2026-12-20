@@ -51,7 +51,7 @@ LLVM runtimes: libc++, libc++abi, libunwind and compiler-rt wasi-sdk 34.0, LLVM 
   llvm/libunwind-LICENSE.TXT: text 30
   llvm/compiler-rt-LICENSE.TXT: text 31
 
-Rust standard library 1.99.0
+Rust standard library 1.99.1
   Licence: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/rust
   rust/COPYRIGHT: text 32
@@ -111,7 +111,7 @@ flate2 (Rust crate) 1.1.11
   LICENSE-APACHE: text 23
   LICENSE-MIT: text 46
 
-image-webp (Rust crate) 0.2.4
+image-webp (Rust crate) 0.2.5
   Licence: MIT OR Apache-2.0
   Source: https://github.com/image-rs/image-webp
   LICENSE-APACHE: text 44
@@ -168,7 +168,7 @@ zlib-rs (Rust crate) 0.6.8
   Source: https://github.com/trifectatechfoundation/zlib-rs
   LICENSE: text 55
 
-zune-core (Rust crate) 0.5.3
+zune-core (Rust crate) 0.5.4
   Licence: MIT OR Apache-2.0 OR Zlib
   Source: https://github.com/etemesi254/zune-image
   LICENSE-APACHE: text 56

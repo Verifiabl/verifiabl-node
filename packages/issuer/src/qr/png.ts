@@ -60,6 +60,7 @@ export interface BarcodePngOptions extends BarcodeSvgOptions {
  * @param pixelWidth Output bitmap width in pixels (default: 720 for the
  *   vertical layout, 1410 for the horizontal layout).
  */
+// oxlint-disable-next-line typescript/require-await -- async so that invalid input rejects instead of throwing.
 export async function createBarcodePng(
   parts: BarcodeParts,
   options: BarcodePngOptions = {},

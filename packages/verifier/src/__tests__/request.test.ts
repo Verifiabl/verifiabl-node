@@ -13,6 +13,7 @@ describe("VerificationRequest", () => {
   it("omits the barcode when logged", () => {
     const request = new VerificationRequest(SCAN_LINK);
 
+    // oxlint-disable-next-line typescript/restrict-template-expressions -- this tests interpolation.
     for (const text of [String(request), inspect(request), `${request}`]) {
       expect(text).not.toContain(REFERENCE);
       expect(text).toContain(`barcodeLength: ${SCAN_LINK.length}`);

@@ -55,7 +55,6 @@ export class ReadSlots {
 // share one limit within a thread. Bump the version if ReadSlots changes.
 const SHARED_SLOTS = Symbol.for("@verifiabl/verifier-extraction.readSlots.v1");
 
-/** The thread's reads: one at a time for each CPU. */
 export const sharedSlots = threadSlots();
 
 function threadSlots(): ReadSlots {

@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `auth.tokenUrl` also accepts `token.verifiabl.io`,
+  `token.sandbox.verifiabl.io` and `token.staging.verifiabl.io`. The default
+  token URL is unchanged.
+
 ## [1.3.0] - 2026-12-17
 
 ### Added

@@ -113,7 +113,7 @@ function prepare<P, N>(
     payslipNonPii,
     encryptionMetadata: encrypted.encryptionMetadata,
     verifiablReference: reference,
-  }) as RegisterNonPiiRequest;
+  });
   // Zod snapshots the non-PII tree, but Uint8Arrays remain mutable. Never expose
   // the stored request or encryption buffers through the public accessors.
   const copyFields = () => ({

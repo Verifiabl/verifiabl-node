@@ -1,10 +1,5 @@
 export type { PixelFormat } from "./host/extract.js";
-export {
-  ImagePayload,
-  ImageVerificationResult,
-  readImage,
-  verifyImage,
-} from "./image.js";
+export { ImagePayload, ImageVerificationResult, readImage, verifyImage } from "./image.js";
 export { type LoadOptions, loadExtractionModule } from "./module.js";
 export {
   PdfPayloads,

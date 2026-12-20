@@ -34,7 +34,6 @@ async function main(): Promise<number> {
   try {
     file = await readFile(parsed.path);
   } catch (error) {
-    // Missing, a directory, or without read permission.
     console.error(`Could not read ${parsed.path}: ${(error as NodeJS.ErrnoException).code}`);
     return USAGE;
   }
